@@ -1,0 +1,2304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOBOROCK ONLINE | クライミングシューズ専門店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* =========================================================================
+       1. RESET & DESIGN TOKENS
+       ========================================================================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-page: #F6F6F4;
+      --bg-surface: #FFFFFF;
+      --bg-dark: #0A0A0A;
+      --bg-dark-elevated: #161618;
+      --text-primary: #111111;
+      --text-secondary: #5E5E5A;
+      --text-on-dark: #FFFFFF;
+      --text-muted-on-dark: rgba(255, 255, 255, 0.78);
+      --border-light: #E4E4DF;
+      --border-dark: rgba(255, 255, 255, 0.14);
+      --accent: #C85A32;
+      --accent-hover: #AD4924;
+      --neon-red: #FF1E42;
+      --neon-red-hover: #E61538;
+      --neon-red-glow: rgba(255, 30, 66, 0.75);
+      --sale-red: #DC2626;
+      --ok-green: #15803D;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --radius-pill: 9999px;
+      --shadow-card: 0 2px 12px rgba(17, 17, 17, 0.05);
+      --shadow-float: 0 14px 36px rgba(10, 10, 10, 0.24);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: 'Inter', 'Noto Sans JP', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* =========================================================================
+       2. HEADER
+       ========================================================================= */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 64px;
+      width: 100%;
+      background-color: var(--bg-dark);
+      color: var(--text-on-dark);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .header-inner {
+      max-width: 1280px;
+      height: 100%;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand-logo {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--text-on-dark);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      height: 40px;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .icon-btn {
+      position: relative;
+      width: 40px;
+      height: 40px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-on-dark);
+      transition: background-color 0.18s ease;
+    }
+
+    .icon-btn:hover {
+      background-color: rgba(255, 255, 255, 0.12);
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: 3px;
+      right: 2px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: var(--radius-pill);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+    }
+
+    .login-dot {
+      position: absolute;
+      top: 7px;
+      right: 7px;
+      width: 7px;
+      height: 7px;
+      border-radius: var(--radius-pill);
+      background-color: #22C55E;
+    }
+
+    /* =========================================================================
+       3. HERO SECTION
+       ========================================================================= */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      min-height: 320px;
+      background-color: var(--bg-dark);
+      background-image:
+        radial-gradient(circle at 82% 28%, rgba(200, 90, 50, 0.34), transparent 52%),
+        radial-gradient(circle at 18% 85%, rgba(64, 112, 168, 0.22), transparent 48%),
+        linear-gradient(135deg, #0A0A0A 0%, #17171A 55%, #23140F 100%);
+      color: var(--text-on-dark);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-grid-pattern {
+      position: absolute;
+      inset: 0;
+      opacity: 0.16;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.14) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .hero-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: right center;
+      z-index: 2;
+      display: block;
+    }
+
+    .hero-banner-img.is-broken {
+      display: none;
+    }
+
+    .hero-scrim {
+      position: relative;
+      z-index: 3;
+      width: 100%;
+      background: linear-gradient(90deg, rgba(10, 10, 10, 0.88) 0%, rgba(10, 10, 10, 0.65) 55%, rgba(10, 10, 10, 0.15) 100%);
+    }
+
+    .hero-inner {
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 56px 20px;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #F4A282;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 3.8vw, 40px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.28;
+      margin-bottom: 14px;
+      max-width: 680px;
+    }
+
+    .hero-copy {
+      font-size: clamp(13px, 1.6vw, 15px);
+      line-height: 1.8;
+      color: var(--text-muted-on-dark);
+      max-width: 620px;
+    }
+
+    /* =========================================================================
+       4. MAIN CONTAINER & BRAND SECTION
+       ========================================================================= */
+    .page-main {
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 40px 20px 110px;
+      overflow: visible;
+    }
+
+    .section-block {
+      margin-bottom: 44px;
+    }
+
+    .section-heading-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-heading {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+    }
+
+    .sync-status-badge {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding: 4px 10px;
+      border-radius: var(--radius-pill);
+      background-color: #ECECE6;
+    }
+
+    .toolbar-select {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toolbar-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .brand-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      align-items: center;
+    }
+
+    .brand-item-btn {
+      padding: 6px 2px;
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .brand-item-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .brand-item-btn.is-active {
+      color: var(--text-primary);
+      font-weight: 800;
+      border-bottom-color: var(--accent);
+    }
+
+    /* =========================================================================
+       5. SHOES GRID
+       ========================================================================= */
+    .shoes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 600px) {
+      .shoes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .shoes-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 20px;
+      }
+    }
+
+    @media (min-width: 1200px) {
+      .shoes-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+      }
+    }
+
+    .shoe-card {
+      position: relative;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    @media (min-width: 600px) {
+      .shoe-card {
+        padding: 16px;
+        gap: 10px;
+      }
+    }
+
+    .shoe-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 22px rgba(17, 17, 17, 0.09);
+    }
+
+    .sale-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      background-color: var(--sale-red);
+      color: #FFFFFF;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      padding: 4px 7px;
+      border-radius: 6px;
+      line-height: 1;
+    }
+
+    .shoe-img-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #F2F2EF;
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 8px;
+    }
+
+    .shoe-img-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+    }
+
+    .img-placeholder-text {
+      font-size: 11px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .shoe-brand {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    @media (min-width: 600px) {
+      .shoe-brand {
+        font-size: 11px;
+      }
+    }
+
+    .shoe-name {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 600px) {
+      .shoe-name {
+        font-size: 15px;
+      }
+    }
+
+    .shoe-price-row {
+      margin-top: auto;
+      padding-top: 4px;
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .price-regular {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    @media (min-width: 600px) {
+      .price-regular {
+        font-size: 16px;
+      }
+    }
+
+    .price-strike {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      text-decoration: line-through;
+    }
+
+    .price-sale {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--sale-red);
+    }
+
+    @media (min-width: 600px) {
+      .price-sale {
+        font-size: 17px;
+      }
+    }
+
+    .empty-box {
+      grid-column: 1 / -1;
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 36px 20px;
+      text-align: center;
+      color: var(--text-secondary);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .retry-inline-btn {
+      margin-top: 12px;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       5B. SHOE DETAIL PAGE VIEW
+       ========================================================================= */
+    .detail-view {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-card);
+      overflow: visible;
+    }
+
+    .detail-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 18px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--border-light);
+      flex-wrap: wrap;
+    }
+
+    .back-list-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: #FAF9F6;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .back-list-btn:hover {
+      background-color: #EFEFE9;
+    }
+
+    .detail-consult-cta {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--neon-red);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: 0.03em;
+      border: 1.5px solid #FF6B81;
+      box-shadow:
+        0 0 12px var(--neon-red-glow),
+        0 0 24px rgba(255, 30, 66, 0.45);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+    }
+
+    .detail-consult-cta:hover {
+      background-color: var(--neon-red-hover);
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 16px rgba(255, 30, 66, 0.9),
+        0 0 32px rgba(255, 30, 66, 0.65);
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      overflow: visible;
+    }
+
+    .detail-media-col {
+      overflow: visible;
+    }
+
+    @media (min-width: 860px) {
+      .detail-grid {
+        grid-template-columns: 1fr 1.15fr;
+        align-items: start;
+      }
+
+      .detail-media-col {
+        position: sticky;
+        top: 84px;
+        align-self: start;
+        z-index: 10;
+      }
+    }
+
+    .detail-media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background-color: #F2F2EF;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      overflow: hidden;
+    }
+
+    .detail-media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+      display: block;
+    }
+
+    .detail-thumb-strip {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+
+    .detail-thumb-btn {
+      flex: 0 0 64px;
+      height: 64px;
+      padding: 2px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-light);
+      background-color: #FFFFFF;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+
+    .detail-thumb-btn.is-active {
+      border-color: var(--accent);
+    }
+
+    .detail-thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 5px;
+      display: block;
+    }
+
+    .detail-info {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      min-width: 0;
+    }
+
+    .detail-brand {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .detail-title {
+      font-size: clamp(22px, 3vw, 30px);
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .detail-subtitle-en {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .size-select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .size-select-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .size-stock-select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid #C8C8C2;
+      background-color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .size-stock-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .detail-action-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .detail-action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 479px) {
+      .detail-action-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .detail-add-cart-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      transition: background-color 0.15s ease;
+    }
+
+    .detail-add-cart-btn:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .detail-reserve-btn {
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      transition: background-color 0.15s ease;
+    }
+
+    .detail-reserve-btn:hover:not(:disabled) {
+      background-color: #242428;
+    }
+
+    .detail-section-box {
+      border-top: 1px solid var(--border-light);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .detail-section-heading {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--text-primary);
+    }
+
+    .detail-section-body {
+      font-size: 14px;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      white-space: pre-line;
+    }
+
+    .guide-article-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--bg-dark);
+      background-color: #FAF9F6;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .guide-article-btn:hover {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+    }
+
+    .btn-subtle {
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: #FAF9F6;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-primary);
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-subtle:hover {
+      background-color: #EFEFE9;
+    }
+
+    /* =========================================================================
+       6. CONCIERGE FAB & CHAT DRAWER
+       ========================================================================= */
+    .concierge-fab {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 45;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 13px 20px;
+      border-radius: var(--radius-pill);
+      background-color: var(--neon-red);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border: 1.5px solid #FF8095;
+      box-shadow:
+        0 0 12px var(--neon-red-glow),
+        0 0 26px rgba(255, 30, 66, 0.65),
+        0 0 42px rgba(255, 30, 66, 0.4);
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .concierge-fab:hover {
+      background-color: var(--neon-red-hover);
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 16px rgba(255, 30, 66, 0.95),
+        0 0 34px rgba(255, 30, 66, 0.8),
+        0 0 54px rgba(255, 30, 66, 0.55);
+    }
+
+    .fab-neon-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: #FFFFFF;
+      box-shadow: 0 0 8px #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .chat-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      background-color: rgba(10, 10, 10, 0.48);
+      display: flex;
+      justify-content: flex-end;
+      align-items: stretch;
+    }
+
+    .chat-window {
+      width: 100%;
+      max-width: 460px;
+      height: 100%;
+      background-color: var(--bg-surface);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-float);
+    }
+
+    .chat-top {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .chat-top-title {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+    }
+
+    .chat-top-sub {
+      font-size: 11px;
+      color: var(--text-muted-on-dark);
+      margin-top: 2px;
+    }
+
+    .chat-mode-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 10px 12px;
+      background-color: #F4F4F0;
+      border-bottom: 1px solid var(--border-light);
+    }
+
+    .chat-mode-btn {
+      padding: 8px 6px;
+      border-radius: var(--radius-sm);
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1.3;
+      text-align: center;
+      color: var(--text-secondary);
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      transition: all 0.15s ease;
+    }
+
+    .chat-mode-btn.is-active {
+      background-color: var(--accent);
+      color: #FFFFFF;
+      border-color: var(--accent);
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-color: #FAF9F6;
+    }
+
+    .msg-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .msg-row.is-user {
+      align-items: flex-end;
+    }
+
+    .msg-row.is-bot {
+      align-items: flex-start;
+    }
+
+    .msg-bubble {
+      max-width: 90%;
+      padding: 11px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .msg-row.is-user .msg-bubble {
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg-row.is-bot .msg-bubble {
+      background-color: #FFFFFF;
+      color: var(--text-primary);
+      border: 1px solid var(--border-light);
+      border-bottom-left-radius: 4px;
+    }
+
+    .chat-input-form {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      border-top: 1px solid var(--border-light);
+      background-color: #FFFFFF;
+    }
+
+    .chat-text-input {
+      flex: 1;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #D6D6D0;
+      font-size: 13px;
+    }
+
+    .chat-send-btn {
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-dark);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    /* =========================================================================
+       7. MODALS & DRAWERS
+       ========================================================================= */
+    .overlay-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background-color: rgba(10, 10, 10, 0.52);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .overlay-backdrop.is-drawer {
+      justify-content: flex-end;
+      padding: 0;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 440px;
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-float);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .side-drawer {
+      width: 100%;
+      max-width: 380px;
+      height: 100%;
+      background-color: var(--bg-surface);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: var(--shadow-float);
+      overflow-y: auto;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border-light);
+      margin-bottom: 14px;
+    }
+
+    .drawer-title {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .close-x-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .close-x-btn:hover {
+      background-color: #F2F2EE;
+      color: var(--text-primary);
+    }
+
+    .menu-link-item {
+      width: 100%;
+      text-align: left;
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .menu-link-item:hover {
+      background-color: #F4F4F0;
+    }
+
+    .cart-item-box {
+      border: 1px solid var(--border-light);
+      background-color: #FAF9F6;
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .qty-stepper {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .qty-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid #D4D4CE;
+      background-color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .checkout-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 700;
+      margin-top: 10px;
+    }
+
+    .checkout-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+
+    .field-control {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #D6D6D0;
+      background-color: #FFFFFF;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .tool-submit-btn {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .tool-submit-btn:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .notice-banner {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background-color: #ECFDF5;
+      border: 1px solid #A7F3D0;
+      color: #065F46;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .site-footer {
+      background-color: var(--bg-dark);
+      color: var(--text-muted-on-dark);
+      padding: 24px 20px;
+      font-size: 12px;
+    }
+
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#top" id="logoResetBtn" class="brand-logo">NOBOROCK ONLINE</a>
+
+      <div class="header-actions">
+        <button type="button" id="openLoginBtn" class="icon-btn" aria-label="ログイン">
+          <span id="loginStatusDot" class="login-dot" style="display: none;"></span>
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 21a8 8 0 0 0-16 0"></path>
+            <circle cx="12" cy="8" r="4"></circle>
+          </svg>
+        </button>
+
+        <button type="button" id="openCartBtn" class="icon-btn" aria-label="カート">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span id="cartCountBadge" class="cart-badge">0</span>
+        </button>
+
+        <button type="button" id="openMenuBtn" class="icon-btn" aria-label="メニュー">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section id="top" class="hero-section">
+    <div class="hero-grid-pattern" aria-hidden="true"></div>
+    <img
+      id="heroBannerImg"
+      alt="NOBOROCK ONLINE クライミングシューズ"
+      class="hero-banner-img"
+    />
+    <div class="hero-scrim">
+      <div class="hero-inner">
+        <span class="hero-kicker">NOBOROCK ONLINE</span>
+        <h1 class="hero-title">ネット通販のサイズ選び、<br />もう迷わない。</h1>
+        <p class="hero-copy">
+          足型・目的・今履いている靴から、あなたにぴったりの一足とジャストサイズを導き出すクライミングシューズ専門オンラインストアです。右下のクライミングシューズコンシェルジュがサポートします。
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-main">
+    <div id="catalogView">
+      <section aria-labelledby="brandHeading" class="section-block">
+        <div class="section-heading-row">
+          <h2 id="brandHeading" class="section-heading">BRAND</h2>
+        </div>
+        <div id="brandList" class="brand-list"></div>
+      </section>
+
+      <section aria-labelledby="shoesHeading" class="section-block">
+        <div class="section-heading-row">
+          <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+            <h2 id="shoesHeading" class="section-heading">SHOES</h2>
+            <span id="syncStatusBadge" class="sync-status-badge" style="display:none;"></span>
+          </div>
+          <select id="sortSelect" class="toolbar-select" aria-label="並び替え・絞り込み">
+            <option value="default">並び替え：標準</option>
+            <option value="sale-only">セール品のみ</option>
+            <option value="price-asc">価格の安い順</option>
+            <option value="price-desc">価格の高い順</option>
+          </select>
+        </div>
+        <div id="shoesGrid" class="shoes-grid"></div>
+      </section>
+    </div>
+
+    <div id="detailView" style="display:none;"></div>
+  </main>
+
+  <button type="button" id="conciergeFab" class="concierge-fab" aria-label="クライミングシューズコンシェルジュを開く">
+    <span class="fab-neon-dot" aria-hidden="true"></span>
+    <span>クライミングシューズコンシェルジュ</span>
+  </button>
+
+  <div id="chatBackdrop" class="chat-backdrop" style="display:none;">
+    <div class="chat-window" role="dialog" aria-label="クライミングシューズコンシェルジュ">
+      <div class="chat-top">
+        <div>
+          <div class="chat-top-title">クライミングシューズコンシェルジュ</div>
+          <div class="chat-top-sub">サイズ相談・モデル提案・取り置き案内</div>
+        </div>
+        <button type="button" id="closeChatBtn" class="close-x-btn" style="color:#FFFFFF;" aria-label="閉じる">&times;</button>
+      </div>
+
+      <div class="chat-mode-bar">
+        <button type="button" class="chat-mode-btn is-active" data-mode="fit">サイズ・足型相談</button>
+        <button type="button" class="chat-mode-btn" data-mode="model">モデル比較</button>
+        <button type="button" class="chat-mode-btn" data-mode="hold">取り置き・在庫</button>
+      </div>
+
+      <div id="chatMessages" class="chat-messages"></div>
+
+      <form id="chatForm" class="chat-input-form">
+        <input type="text" id="chatInput" class="chat-text-input" placeholder="例：26.5cmでエジプト型、柔らかめのおすすめは？" autocomplete="off" />
+        <button type="submit" class="chat-send-btn">送信</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="holdModalBackdrop" class="overlay-backdrop" style="display:none;">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="holdModalTitle">
+      <div class="drawer-head" style="margin-bottom:0;">
+        <h3 id="holdModalTitle" class="drawer-title">店舗取り置き依頼</h3>
+        <button type="button" id="closeHoldModalBtn" class="close-x-btn" aria-label="閉じる">&times;</button>
+      </div>
+
+      <form id="holdRequestForm" style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+          <label class="field-label" for="holdStoreSelect">受取店舗</label>
+          <select id="holdStoreSelect" name="store" class="field-control" required>
+            <option value="渋谷店">NOBOROCK 渋谷店</option>
+            <option value="浅草店">NOBOROCK 浅草店</option>
+          </select>
+        </div>
+
+        <div>
+          <label class="field-label" for="holdShoeLabel">対象シューズ</label>
+          <input type="text" id="holdShoeLabel" class="field-control" readonly />
+        </div>
+
+        <div>
+          <label class="field-label" for="holdSizeSelect">希望サイズ（0.5刻み）</label>
+          <select id="holdSizeSelect" name="size" class="field-control" required></select>
+        </div>
+
+        <div>
+          <label class="field-label" for="holdCustomerName">お名前</label>
+          <input type="text" id="holdCustomerName" name="customer_name" class="field-control" required placeholder="例：山田 太郎" />
+        </div>
+
+        <div>
+          <label class="field-label" for="holdCustomerEmail">メールアドレス</label>
+          <input type="email" id="holdCustomerEmail" name="customer_email" class="field-control" required placeholder="example@example.com" />
+        </div>
+
+        <div>
+          <label class="field-label" for="holdMemoInput">相談・メモ（任意）</label>
+          <textarea id="holdMemoInput" name="memo" class="field-control" rows="3" placeholder="来店予定日や足幅・履き心地のご要望など"></textarea>
+        </div>
+
+        <div id="holdFormStatus" style="font-size:12px; font-weight:700;"></div>
+
+        <button type="submit" class="tool-submit-btn" style="padding:11px 14px; font-size:13px;">取り置きを依頼する</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="loginModalBackdrop" class="overlay-backdrop" style="display:none;">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+      <div class="drawer-head" style="margin-bottom:0;">
+        <h3 id="loginModalTitle" class="drawer-title">会員ログイン</h3>
+        <button type="button" id="closeLoginBtn" class="close-x-btn" aria-label="閉じる">&times;</button>
+      </div>
+      <div id="loginModalBody"></div>
+    </div>
+  </div>
+
+  <div id="cartDrawerBackdrop" class="overlay-backdrop is-drawer" style="display:none;">
+    <aside class="side-drawer" role="dialog" aria-label="カート">
+      <div>
+        <div class="drawer-head">
+          <h3 class="drawer-title">カート</h3>
+          <button type="button" id="closeCartBtn" class="close-x-btn" aria-label="閉じる">&times;</button>
+        </div>
+        <div id="cartItemsContainer"></div>
+      </div>
+      <div id="cartFooterContainer"></div>
+    </aside>
+  </div>
+
+  <div id="menuDrawerBackdrop" class="overlay-backdrop is-drawer" style="display:none;">
+    <aside class="side-drawer" role="dialog" aria-label="メニュー">
+      <div>
+        <div class="drawer-head">
+          <h3 class="drawer-title">MENU</h3>
+          <button type="button" id="closeMenuBtn" class="close-x-btn" aria-label="閉じる">&times;</button>
+        </div>
+        <nav style="display:flex; flex-direction:column; gap:4px;">
+          <button type="button" class="menu-link-item" data-nav="catalog">
+            <span>シューズ一覧（CATALOG）</span>
+            <span>&rsaquo;</span>
+          </button>
+          <button type="button" class="menu-link-item" data-nav="sale">
+            <span>セール品一覧</span>
+            <span>&rsaquo;</span>
+          </button>
+          <button type="button" class="menu-link-item" data-nav="concierge">
+            <span>クライミングシューズコンシェルジュ</span>
+            <span>&rsaquo;</span>
+          </button>
+          <button type="button" class="menu-link-item" data-nav="cart">
+            <span>カートを確認</span>
+            <span>&rsaquo;</span>
+          </button>
+        </nav>
+      </div>
+      <div style="font-size:11px; color:var(--text-secondary); padding-top:16px; border-top:1px solid var(--border-light);">
+        NOBOROCK ONLINE<br />渋谷店 / 浅草店
+      </div>
+    </aside>
+  </div>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>&copy; NOBOROCK ONLINE. All rights reserved.</span>
+      <span>Climbing Shoe Catalog &amp; Fitting Concierge</span>
+    </div>
+  </footer>
+
+  <script>
+    const GAS_ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbzqv1uACdi-ktxJJBanIhf-Z9NLnNi5ysCpPGzGceKQ8vdtiHwv3E1_gTB_wWXMvlJC/exec';
+
+    const HERO_BANNER_CANDIDATES = [
+      'https://assets.st-note.com/production/uploads/images/323952579/rectangle_large_type_2_a800690690fdbe6dcbcbf2f9e6008961.jpeg?width=1240',
+      'https://assets.st-note.com/production/uploads/images/286020134/rectangle_large_type_2_e94a922ee07561d132e79da7bee586cd.jpeg?width=1240'
+    ];
+
+    const state = {
+      shoes: [],
+      selectedBrand: 'ALL',
+      sortMode: 'default',
+      viewMode: 'catalog',
+      selectedShoeId: null,
+      selectedSize: null,
+      activeImageIndex: 0,
+      cart: [],
+      user: null,
+      chatMode: 'fit',
+      syncNote: ''
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initHeroBanner();
+      bindEvents();
+      renderCartBadge();
+      fetchShoesFromGas();
+    });
+
+    function initHeroBanner() {
+      const img = document.getElementById('heroBannerImg');
+      if (!img) return;
+      let idx = 0;
+      const tryLoad = () => {
+        if (idx >= HERO_BANNER_CANDIDATES.length) {
+          img.classList.add('is-broken');
+          return;
+        }
+        img.src = HERO_BANNER_CANDIDATES[idx++];
+      };
+      img.onerror = tryLoad;
+      tryLoad();
+    }
+
+    function bindEvents() {
+      document.getElementById('logoResetBtn').addEventListener('click', (e) => {
+        e.preventDefault();
+        state.selectedBrand = 'ALL';
+        state.sortMode = 'default';
+        document.getElementById('sortSelect').value = 'default';
+        switchToCatalog();
+      });
+
+      document.getElementById('sortSelect').addEventListener('change', (e) => {
+        state.sortMode = e.target.value;
+        renderCatalog();
+      });
+
+      document.getElementById('conciergeFab').addEventListener('click', () => openChat());
+      document.getElementById('closeChatBtn').addEventListener('click', () => closeChat());
+      document.getElementById('chatBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'chatBackdrop') closeChat();
+      });
+      document.querySelectorAll('.chat-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.chat-mode-btn').forEach(b => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          state.chatMode = btn.dataset.mode;
+          appendBotMessage(getModeGreeting(state.chatMode));
+        });
+      });
+      document.getElementById('chatForm').addEventListener('submit', handleChatSubmit);
+
+      document.getElementById('closeHoldModalBtn').addEventListener('click', closeHoldModal);
+      document.getElementById('holdModalBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'holdModalBackdrop') closeHoldModal();
+      });
+      document.getElementById('holdRequestForm').addEventListener('submit', handleHoldSubmit);
+
+      document.getElementById('openLoginBtn').addEventListener('click', openLoginModal);
+      document.getElementById('closeLoginBtn').addEventListener('click', closeLoginModal);
+      document.getElementById('loginModalBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'loginModalBackdrop') closeLoginModal();
+      });
+
+      document.getElementById('openCartBtn').addEventListener('click', openCartDrawer);
+      document.getElementById('closeCartBtn').addEventListener('click', closeCartDrawer);
+      document.getElementById('cartDrawerBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'cartDrawerBackdrop') closeCartDrawer();
+      });
+
+      document.getElementById('openMenuBtn').addEventListener('click', openMenuDrawer);
+      document.getElementById('closeMenuBtn').addEventListener('click', closeMenuDrawer);
+      document.getElementById('menuDrawerBackdrop').addEventListener('click', (e) => {
+        if (e.target.id === 'menuDrawerBackdrop') closeMenuDrawer();
+      });
+      document.querySelectorAll('.menu-link-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const nav = btn.dataset.nav;
+          closeMenuDrawer();
+          if (nav === 'catalog') {
+            state.selectedBrand = 'ALL';
+            state.sortMode = 'default';
+            document.getElementById('sortSelect').value = 'default';
+            switchToCatalog();
+          } else if (nav === 'sale') {
+            state.sortMode = 'sale-only';
+            document.getElementById('sortSelect').value = 'sale-only';
+            switchToCatalog();
+          } else if (nav === 'concierge') {
+            openChat();
+          } else if (nav === 'cart') {
+            openCartDrawer();
+          }
+        });
+      });
+    }
+
+    async function fetchShoesFromGas() {
+      const badge = document.getElementById('syncStatusBadge');
+      badge.style.display = 'inline-block';
+      badge.textContent = '同期中...';
+
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 35000);
+
+      try {
+        const sep = GAS_ENDPOINT_URL.includes('?') ? '&' : '?';
+        const url = `${GAS_ENDPOINT_URL}${sep}action=getShoes&_t=${Date.now()}`;
+        const response = await fetch(url, {
+          method: 'GET',
+          signal: controller.signal
+        });
+        clearTimeout(timeoutId);
+
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status}`);
+        }
+
+        const data = await response.json();
+        if (data && data.ok === false) {
+          throw new Error(data.error || 'GAS側エラー');
+        }
+
+        const list = Array.isArray(data) ? data : (Array.isArray(data.shoes) ? data.shoes : []);
+        state.shoes = list.map(normalizeShoe);
+        state.syncNote = state.shoes.length > 0
+          ? `DB同期済（${state.shoes.length}モデル）`
+          : 'データ0件';
+        badge.textContent = state.syncNote;
+      } catch (err) {
+        clearTimeout(timeoutId);
+        console.error('GAS同期エラー:', err);
+        const reason = err && err.name === 'AbortError'
+          ? '通信タイムアウト'
+          : (err && err.message ? err.message : '取得エラー');
+        state.shoes = [];
+        state.syncNote = `取得エラー（${reason}）`;
+        badge.textContent = state.syncNote;
+      }
+
+      renderBrandList();
+      renderCatalog();
+      if (state.viewMode === 'detail' && state.selectedShoeId !== null) {
+        renderShoeDetail(state.selectedShoeId);
+      }
+    }
+
+    function compareImageItemAlphabetical(a, b) {
+      const nameA = String((a && a.name) || '');
+      const nameB = String((b && b.name) || '');
+      const cmp = nameA.localeCompare(nameB, 'en', {
+        sensitivity: 'variant',
+        numeric: true
+      });
+      if (cmp !== 0) return cmp;
+      return nameA < nameB ? -1 : (nameA > nameB ? 1 : 0);
+    }
+
+    function normalizeShoe(raw) {
+      const sizeMin = parseNumOrNull(raw.size_min ?? raw.sizeMin);
+      const sizeMax = parseNumOrNull(raw.size_max ?? raw.sizeMax);
+      const sizeUnit = String(raw.size_unit ?? raw.sizeUnit ?? '').trim();
+      const sizes = Array.isArray(raw.available_sizes) && raw.available_sizes.length > 0
+        ? raw.available_sizes.map(Number).filter(n => !isNaN(n))
+        : buildHalfStepSizes(sizeMin, sizeMax);
+
+      const images = collectImageCandidates(raw);
+
+      return {
+        ...raw,
+        id: raw.id,
+        sku_code: String(raw.sku_code || '').trim(),
+        brand: String(raw.brand || '').trim(),
+        brand_ja: String(raw.brand_ja || raw.brand || '').trim(),
+        name: String(raw.name || '').trim(),
+        name_en: String(raw.name_en || '').trim(),
+        price: parseNumOrNull(raw.price) ?? 0,
+        normal_price: parseNumOrNull(raw.normal_price ?? raw.normalPrice),
+        point_rate: parseNumOrNull(raw.point_rate) ?? 0,
+        size_unit: sizeUnit,
+        size_min: sizeMin,
+        size_max: sizeMax,
+        available_sizes: sizes,
+        raw_image_url: String(raw.image_url || raw.imageUrl || '').trim(),
+        images,
+        official_overview: String(raw.official_overview || raw.description || '').trim(),
+        official_specs: String(raw.official_specs || '').trim(),
+        note_url: String(raw.note_url || raw.noteUrl || '').trim()
+      };
+    }
+
+    function buildHalfStepSizes(minVal, maxVal) {
+      if (minVal === null || maxVal === null || isNaN(minVal) || isNaN(maxVal)) return [];
+      if (minVal > maxVal) return [];
+      const start = Math.round(minVal * 2);
+      const end = Math.round(maxVal * 2);
+      const list = [];
+      for (let step = start; step <= end; step++) {
+        list.push(step / 2);
+      }
+      return list;
+    }
+
+    function formatSizeVal(val) {
+      const n = Number(val);
+      if (isNaN(n)) return String(val);
+      return Number.isInteger(n) ? n.toFixed(1) : String(n);
+    }
+
+    function collectImageCandidates(raw) {
+      if (!raw || typeof raw !== 'object') return [];
+      const sourceList = Array.isArray(raw.images) ? [...raw.images] : [];
+      sourceList.sort(compareImageItemAlphabetical);
+
+      const out = [];
+      if (sourceList.length > 0) {
+        sourceList.forEach((item, i) => {
+          if (typeof item === 'string' && item.trim()) {
+            const u = item.trim();
+            if (!u.includes('/drive/folders/')) {
+              out.push({ name: `画像 ${i + 1}`, urls: [u] });
+            }
+          } else if (item && typeof item === 'object') {
+            const urls = [
+              item.dataUrl,
+              item.url,
+              item.thumbnailUrl,
+              item.viewUrl,
+              item.image_url,
+              item.imageUrl
+            ]
+              .map(u => String(u || '').trim())
+              .filter(u => u && !u.includes('/drive/folders/'));
+
+            if (urls.length > 0) {
+              out.push({
+                name: String(item.name || `画像 ${i + 1}`),
+                urls: Array.from(new Set(urls))
+              });
+            }
+          }
+        });
+      }
+
+      if (out.length === 0) {
+        const direct = String(raw.image_url || raw.imageUrl || '').trim();
+        if (direct && !direct.includes('/drive/folders/')) {
+          out.push({ name: 'メイン画像', urls: [direct] });
+        }
+      }
+      return out;
+    }
+
+    function parseNumOrNull(v) {
+      if (v === '' || v === null || v === undefined) return null;
+      const num = Number(String(v).replace(/[^\d.-]/g, ''));
+      return isNaN(num) ? null : num;
+    }
+
+    function isSaleShoe(shoe) {
+      return shoe.normal_price !== null && shoe.normal_price > shoe.price;
+    }
+
+    function renderBrandList() {
+      const container = document.getElementById('brandList');
+      const brands = Array.from(new Set(state.shoes.map(s => s.brand_ja || s.brand).filter(Boolean)));
+
+      container.innerHTML = '';
+      const allBtn = document.createElement('button');
+      allBtn.type = 'button';
+      allBtn.className = 'brand-item-btn' + (state.selectedBrand === 'ALL' ? ' is-active' : '');
+      allBtn.textContent = 'ALL';
+      allBtn.addEventListener('click', () => {
+        state.selectedBrand = 'ALL';
+        renderBrandList();
+        renderCatalog();
+      });
+      container.appendChild(allBtn);
+
+      brands.forEach(brand => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'brand-item-btn' + (state.selectedBrand === brand ? ' is-active' : '');
+        btn.textContent = brand;
+        btn.addEventListener('click', () => {
+          state.selectedBrand = brand;
+          renderBrandList();
+          renderCatalog();
+        });
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById('shoesGrid');
+      let list = [...state.shoes];
+
+      if (state.selectedBrand !== 'ALL') {
+        list = list.filter(s => (s.brand_ja || s.brand) === state.selectedBrand);
+      }
+
+      if (state.sortMode === 'sale-only') {
+        list = list.filter(isSaleShoe);
+      } else if (state.sortMode === 'price-asc') {
+        list.sort((a, b) => a.price - b.price);
+      } else if (state.sortMode === 'price-desc') {
+        list.sort((a, b) => b.price - a.price);
+      }
+
+      if (list.length === 0) {
+        const isError = state.syncNote.startsWith('取得エラー');
+        grid.innerHTML = `
+          <div class="empty-box">
+            ${isError
+              ? `商品データを取得できませんでした（${escapeHtml(state.syncNote)}）。<br />時間をおいて再読み込みしてください。`
+              : '表示できるクライミングシューズがありません。'}<br />
+            <button type="button" id="retryFetchBtn" class="retry-inline-btn">再読み込み</button>
+          </div>
+        `;
+        const retryBtn = document.getElementById('retryFetchBtn');
+        if (retryBtn) {
+          retryBtn.addEventListener('click', () => {
+            state.selectedBrand = 'ALL';
+            state.sortMode = 'default';
+            document.getElementById('sortSelect').value = 'default';
+            fetchShoesFromGas();
+          });
+        }
+        return;
+      }
+
+      grid.innerHTML = '';
+      list.forEach(shoe => {
+        const card = document.createElement('article');
+        card.className = 'shoe-card';
+        card.tabIndex = 0;
+        card.setAttribute('role', 'button');
+        card.setAttribute('aria-label', `${shoe.brand_ja || shoe.brand} ${shoe.name}`);
+
+        const sale = isSaleShoe(shoe);
+        const firstImg = shoe.images[0];
+
+        card.innerHTML = `
+          ${sale ? '<span class="sale-badge">SALE</span>' : ''}
+          <div class="shoe-img-box">
+            ${firstImg
+              ? `<img alt="${escapeHtml(shoe.name)}" />`
+              : '<span class="img-placeholder-text">画像準備中</span>'}
+          </div>
+          <div class="shoe-brand">${escapeHtml(shoe.brand_ja || shoe.brand)}</div>
+          <div class="shoe-name">${escapeHtml(shoe.name)}</div>
+          <div class="shoe-price-row">
+            ${sale
+              ? `<span class="price-sale">¥${shoe.price.toLocaleString()}</span><span class="price-strike">¥${shoe.normal_price.toLocaleString()}</span>`
+              : `<span class="price-regular">¥${shoe.price.toLocaleString()}</span>`}
+          </div>
+        `;
+
+        if (firstImg) {
+          const imgEl = card.querySelector('.shoe-img-box img');
+          attachFallbackUrls(imgEl, firstImg.urls, () => {
+            imgEl.parentElement.innerHTML = '<span class="img-placeholder-text">画像準備中</span>';
+          });
+        }
+
+        const openDetail = () => switchToDetail(shoe.id);
+        card.addEventListener('click', openDetail);
+        card.addEventListener('keydown', (ev) => {
+          if (ev.key === 'Enter' || ev.key === ' ') {
+            ev.preventDefault();
+            openDetail();
+          }
+        });
+
+        grid.appendChild(card);
+      });
+    }
+
+    function attachFallbackUrls(imgEl, urls, onAllFailed) {
+      let idx = 0;
+      const next = () => {
+        if (idx >= urls.length) {
+          if (typeof onAllFailed === 'function') onAllFailed();
+          return;
+        }
+        imgEl.src = urls[idx++];
+      };
+      imgEl.onerror = next;
+      next();
+    }
+
+    function switchToCatalog() {
+      state.viewMode = 'catalog';
+      document.getElementById('detailView').style.display = 'none';
+      document.getElementById('catalogView').style.display = 'block';
+      document.querySelector('.hero-section').style.display = 'flex';
+      renderBrandList();
+      renderCatalog();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchToDetail(shoeId) {
+      const shoe = state.shoes.find(s => String(s.id) === String(shoeId));
+      if (!shoe) return;
+
+      state.viewMode = 'detail';
+      state.selectedShoeId = shoe.id;
+      state.activeImageIndex = 0;
+      state.selectedSize = shoe.available_sizes.length > 0 ? shoe.available_sizes[0] : null;
+
+      document.getElementById('catalogView').style.display = 'none';
+      document.querySelector('.hero-section').style.display = 'none';
+      const detailView = document.getElementById('detailView');
+      detailView.style.display = 'block';
+
+      renderShoeDetail(shoe.id);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderShoeDetail(shoeId) {
+      const shoe = state.shoes.find(s => String(s.id) === String(shoeId));
+      const detailView = document.getElementById('detailView');
+      if (!shoe || !detailView) return;
+
+      const sale = isSaleShoe(shoe);
+      const unitPrefix = shoe.size_unit ? `${shoe.size_unit} ` : '';
+      const rangeStr = (shoe.size_min !== null && shoe.size_max !== null)
+        ? `${unitPrefix}${formatSizeVal(shoe.size_min)} 〜 ${unitPrefix}${formatSizeVal(shoe.size_max)}（0.5刻み）`
+        : 'サイズ範囲未設定';
+
+      const sizeOptionsHtml = shoe.available_sizes.length > 0
+        ? shoe.available_sizes.map(sz => {
+            const label = `${unitPrefix}${formatSizeVal(sz)}`;
+            const selected = Number(sz) === Number(state.selectedSize) ? 'selected' : '';
+            return `<option value="${sz}" ${selected}>${escapeHtml(label)}</option>`;
+          }).join('')
+        : '<option value="">サイズ情報なし</option>';
+
+      const activeImgObj = shoe.images[state.activeImageIndex] || shoe.images[0] || null;
+
+      const thumbsHtml = shoe.images.length > 1
+        ? `
+          <div class="detail-thumb-strip">
+            ${shoe.images.map((item, idx) => `
+              <button
+                type="button"
+                class="detail-thumb-btn ${idx === state.activeImageIndex ? 'is-active' : ''}"
+                data-img-idx="${idx}"
+                aria-label="${escapeHtml(item.name)}"
+              >
+                <img alt="${escapeHtml(item.name)}" />
+              </button>
+            `).join('')}
+          </div>
+        `
+        : '';
+
+      detailView.innerHTML = `
+        <div class="detail-view">
+          <div class="detail-topbar">
+            <button type="button" id="backToCatalogBtn" class="back-list-btn">&lsaquo; シューズ一覧に戻る</button>
+            <span style="font-size:12px; color:var(--text-secondary); font-weight:600;">${escapeHtml(state.syncNote)}</span>
+          </div>
+
+          <div class="detail-grid">
+            <div class="detail-media-col">
+              <div class="detail-media-box" id="detailMainImgBox">
+                ${activeImgObj
+                  ? `<img id="detailMainImg" alt="${escapeHtml(shoe.name)}" />`
+                  : '<span class="img-placeholder-text">画像フォルダを確認中</span>'}
+              </div>
+              ${thumbsHtml}
+            </div>
+
+            <div class="detail-info">
+              <div>
+                <div class="detail-brand">${escapeHtml(shoe.brand_ja || shoe.brand)}${shoe.sku_code ? ` / ${escapeHtml(shoe.sku_code)}` : ''}</div>
+                <h1 class="detail-title">${escapeHtml(shoe.name)}</h1>
+                ${shoe.name_en ? `<div class="detail-subtitle-en">${escapeHtml(shoe.name_en)}</div>` : ''}
+              </div>
+
+              <div class="shoe-price-row">
+                ${sale
+                  ? `<span class="price-sale" style="font-size:24px;">¥${shoe.price.toLocaleString()}</span><span class="price-strike" style="font-size:15px;">¥${shoe.normal_price.toLocaleString()}</span>`
+                  : `<span class="price-regular" style="font-size:24px;">¥${shoe.price.toLocaleString()}</span>`}
+                <span style="font-size:12px; color:var(--text-secondary);">（税込）</span>
+              </div>
+
+              <div class="size-select-group">
+                <label for="detailSizeSelect" class="size-select-label">サイズ選択（${escapeHtml(rangeStr)}）</label>
+                <select id="detailSizeSelect" class="size-stock-select">
+                  ${sizeOptionsHtml}
+                </select>
+              </div>
+
+              <div class="detail-action-stack">
+                <button type="button" id="detailConsultBtn" class="detail-consult-cta">
+                  このシューズのサイズ感・履き心地をコンシェルジュに相談する
+                </button>
+                <div class="detail-action-row">
+                  <button type="button" id="detailAddCartBtn" class="detail-add-cart-btn">カートに入れる</button>
+                  <button type="button" id="detailReserveBtn" class="detail-reserve-btn">店舗取り置きを依頼</button>
+                </div>
+              </div>
+
+              <div class="detail-section-box">
+                <h2 class="detail-section-heading">シューズ概要</h2>
+                <div class="detail-section-body">${escapeHtml(shoe.official_overview || '概要情報は準備中です。')}</div>
+              </div>
+
+              <div class="detail-section-box">
+                <h2 class="detail-section-heading">スペック・仕様</h2>
+                <div class="detail-section-body">${escapeHtml(shoe.official_specs || 'スペック情報は準備中です。')}</div>
+              </div>
+
+              ${shoe.note_url ? `
+                <div class="detail-section-box">
+                  <a href="${escapeHtml(shoe.note_url)}" target="_blank" rel="noopener noreferrer" class="guide-article-btn">
+                    NAKAYAの解説記事を読む（note）↗
+                  </a>
+                </div>
+              ` : ''}
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('backToCatalogBtn').addEventListener('click', switchToCatalog);
+
+      if (activeImgObj) {
+        const mainImgEl = document.getElementById('detailMainImg');
+        attachFallbackUrls(mainImgEl, activeImgObj.urls, () => {
+          document.getElementById('detailMainImgBox').innerHTML = '<span class="img-placeholder-text">画像を表示できませんでした</span>';
+        });
+      }
+
+      detailView.querySelectorAll('.detail-thumb-btn').forEach(btn => {
+        const idx = Number(btn.dataset.imgIdx);
+        const imgObj = shoe.images[idx];
+        const thumbImg = btn.querySelector('img');
+        if (imgObj && thumbImg) {
+          attachFallbackUrls(thumbImg, imgObj.urls);
+        }
+        btn.addEventListener('click', () => {
+          state.activeImageIndex = idx;
+          renderShoeDetail(shoe.id);
+        });
+      });
+
+      const sizeSelect = document.getElementById('detailSizeSelect');
+      if (sizeSelect && shoe.available_sizes.length > 0) {
+        sizeSelect.addEventListener('change', (e) => {
+          state.selectedSize = Number(e.target.value);
+        });
+      }
+
+      document.getElementById('detailConsultBtn').addEventListener('click', () => {
+        const szLabel = state.selectedSize !== null ? `${unitPrefix}${formatSizeVal(state.selectedSize)}` : '未選択';
+        openChat(`「${shoe.name}」（選択サイズ: ${szLabel}）のサイズ感やフィット感について相談したいです。`);
+      });
+
+      document.getElementById('detailAddCartBtn').addEventListener('click', () => {
+        addToCart(shoe, state.selectedSize);
+      });
+
+      document.getElementById('detailReserveBtn').addEventListener('click', () => {
+        openHoldModal(shoe, state.selectedSize);
+      });
+    }
+
+    function addToCart(shoe, sizeVal) {
+      const unitPrefix = shoe.size_unit ? `${shoe.size_unit} ` : '';
+      const sizeLabel = sizeVal !== null && sizeVal !== undefined && !isNaN(Number(sizeVal))
+        ? `${unitPrefix}${formatSizeVal(sizeVal)}`
+        : 'サイズ未指定';
+      const key = `${shoe.id}__${sizeLabel}`;
+      const existing = state.cart.find(item => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({
+          key,
+          id: shoe.id,
+          brand: shoe.brand_ja || shoe.brand,
+          name: shoe.name,
+          sizeLabel,
+          price: shoe.price,
+          qty: 1
+        });
+      }
+      renderCartBadge();
+      openCartDrawer();
+    }
+
+    function renderCartBadge() {
+      const total = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartCountBadge').textContent = String(total);
+    }
+
+    function openCartDrawer() {
+      renderCartDrawer();
+      document.getElementById('cartDrawerBackdrop').style.display = 'flex';
+    }
+
+    function closeCartDrawer() {
+      document.getElementById('cartDrawerBackdrop').style.display = 'none';
+    }
+
+    function renderCartDrawer() {
+      const itemsBox = document.getElementById('cartItemsContainer');
+      const footBox = document.getElementById('cartFooterContainer');
+
+      if (state.cart.length === 0) {
+        itemsBox.innerHTML = '<div style="font-size:13px; color:var(--text-secondary); padding:20px 0;">カートに商品はありません。</div>';
+        footBox.innerHTML = '';
+        return;
+      }
+
+      itemsBox.innerHTML = state.cart.map((item, idx) => `
+        <div class="cart-item-box">
+          <div>
+            <div style="font-size:11px; color:var(--text-secondary); font-weight:700;">${escapeHtml(item.brand)}</div>
+            <div style="font-size:13px; font-weight:800;">${escapeHtml(item.name)}</div>
+            <div style="font-size:12px; color:var(--text-secondary);">${escapeHtml(item.sizeLabel)} / ¥${item.price.toLocaleString()}</div>
+          </div>
+          <div class="qty-stepper">
+            <button type="button" class="qty-btn" data-cart-idx="${idx}" data-delta="-1">-</button>
+            <span style="font-size:13px; font-weight:700; min-width:18px; text-align:center;">${item.qty}</span>
+            <button type="button" class="qty-btn" data-cart-idx="${idx}" data-delta="1">+</button>
+          </div>
+        </div>
+      `).join('');
+
+      itemsBox.querySelectorAll('.qty-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.dataset.cartIdx);
+          const delta = Number(btn.dataset.delta);
+          const target = state.cart[idx];
+          if (!target) return;
+          target.qty += delta;
+          if (target.qty <= 0) state.cart.splice(idx, 1);
+          renderCartBadge();
+          renderCartDrawer();
+        });
+      });
+
+      const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      footBox.innerHTML = `
+        <div style="border-top:1px solid var(--border-light); padding-top:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:14px; font-weight:800;">
+            <span>合計（税込）</span>
+            <span>¥${subtotal.toLocaleString()}</span>
+          </div>
+          <button type="button" id="cartHoldRequestBtn" class="checkout-btn">カート内容で店舗取り置きを相談</button>
+        </div>
+      `;
+
+      document.getElementById('cartHoldRequestBtn').addEventListener('click', () => {
+        closeCartDrawer();
+        const first = state.cart[0];
+        const matchedShoe = state.shoes.find(s => String(s.id) === String(first.id)) || state.shoes[0];
+        if (matchedShoe) {
+          openHoldModal(matchedShoe, null);
+        }
+      });
+    }
+
+    function openHoldModal(shoe, sizeVal) {
+      const unitPrefix = shoe.size_unit ? `${shoe.size_unit} ` : '';
+      document.getElementById('holdShoeLabel').value = `${shoe.brand_ja || shoe.brand} ${shoe.name}（${shoe.sku_code || ''}）`;
+      const sizeSelect = document.getElementById('holdSizeSelect');
+      sizeSelect.innerHTML = shoe.available_sizes.length > 0
+        ? shoe.available_sizes.map(sz => {
+            const label = `${unitPrefix}${formatSizeVal(sz)}`;
+            const selected = sizeVal !== null && Number(sz) === Number(sizeVal) ? 'selected' : '';
+            return `<option value="${escapeHtml(label)}" ${selected}>${escapeHtml(label)}</option>`;
+          }).join('')
+        : '<option value="相談して決める">相談して決める</option>';
+
+      document.getElementById('holdFormStatus').textContent = '';
+      document.getElementById('holdModalBackdrop').style.display = 'flex';
+    }
+
+    function closeHoldModal() {
+      document.getElementById('holdModalBackdrop').style.display = 'none';
+    }
+
+    async function handleHoldSubmit(e) {
+      e.preventDefault();
+      const statusEl = document.getElementById('holdFormStatus');
+      statusEl.style.color = 'var(--text-secondary)';
+      statusEl.textContent = '送信中...';
+
+      const form = e.target;
+      const shoe = state.shoes.find(s => String(s.id) === String(state.selectedShoeId)) || {};
+      const payload = {
+        type: 'hold_request',
+        store: form.store.value,
+        shoe_id: shoe.id || '',
+        sku_code: shoe.sku_code || '',
+        shoe_name: shoe.name || form.holdShoeLabel.value,
+        size: form.size.value,
+        customer_name: form.customer_name.value.trim(),
+        customer_email: form.customer_email.value.trim(),
+        memo: form.memo.value.trim()
+      };
+
+      try {
+        await fetch(GAS_ENDPOINT_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        statusEl.style.color = 'var(--ok-green)';
+        statusEl.textContent = '取り置き依頼を受け付けました。店舗からのご連絡をお待ちください。';
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        statusEl.style.color = 'var(--sale-red)';
+        statusEl.textContent = '送信に失敗しました。時間をおいて再度お試しください。';
+      }
+    }
+
+    function openLoginModal() {
+      const body = document.getElementById('loginModalBody');
+      if (state.user) {
+        body.innerHTML = `
+          <div class="notice-banner">${escapeHtml(state.user.name)} さんとしてログイン中です。</div>
+          <button type="button" id="logoutActionBtn" class="btn-subtle" style="width:100%; padding:10px;">ログアウト</button>
+        `;
+        document.getElementById('logoutActionBtn').addEventListener('click', () => {
+          state.user = null;
+          document.getElementById('loginStatusDot').style.display = 'none';
+          closeLoginModal();
+        });
+      } else {
+        body.innerHTML = `
+          <form id="demoLoginForm" style="display:flex; flex-direction:column; gap:12px;">
+            <div>
+              <label class="field-label" for="loginNickname">ニックネーム / お名前</label>
+              <input type="text" id="loginNickname" class="field-control" required placeholder="例：クライマー太郎" />
+            </div>
+            <button type="submit" class="tool-submit-btn" style="padding:11px;">ログインする</button>
+          </form>
+        `;
+        document.getElementById('demoLoginForm').addEventListener('submit', (ev) => {
+          ev.preventDefault();
+          const name = document.getElementById('loginNickname').value.trim();
+          if (!name) return;
+          state.user = { name };
+          document.getElementById('loginStatusDot').style.display = 'block';
+          closeLoginModal();
+        });
+      }
+      document.getElementById('loginModalBackdrop').style.display = 'flex';
+    }
+
+    function closeLoginModal() {
+      document.getElementById('loginModalBackdrop').style.display = 'none';
+    }
+
+    function openMenuDrawer() {
+      document.getElementById('menuDrawerBackdrop').style.display = 'flex';
+    }
+
+    function closeMenuDrawer() {
+      document.getElementById('menuDrawerBackdrop').style.display = 'none';
+    }
+
+    function openChat(prefillText) {
+      const backdrop = document.getElementById('chatBackdrop');
+      const messages = document.getElementById('chatMessages');
+      backdrop.style.display = 'flex';
+      if (messages.children.length === 0) {
+        appendBotMessage(getModeGreeting(state.chatMode));
+      }
+      if (prefillText) {
+        document.getElementById('chatInput').value = prefillText;
+      }
+      document.getElementById('chatInput').focus();
+    }
+
+    function closeChat() {
+      document.getElementById('chatBackdrop').style.display = 'none';
+    }
+
+    function getModeGreeting(mode) {
+      if (mode === 'model') {
+        return 'モデル比較モードです。気になるブランドや「柔らかめ」「ダウントウ」「エントリー向け」などの条件を送ってください。';
+      }
+      if (mode === 'hold') {
+        return '取り置き・在庫案内モードです。希望のモデル名やサイズ、受取店舗（渋谷店 / 浅草店）をお知らせください。';
+      }
+      return 'サイズ・足型相談モードです。普段のスニーカーサイズ（cm）や足型（エジプト型・ギリシャ型・スクエア型）、重視する履き心地を教えてください。';
+    }
+
+    function appendMessage(role, text) {
+      const box = document.getElementById('chatMessages');
+      const row = document.createElement('div');
+      row.className = `msg-row ${role === 'user' ? 'is-user' : 'is-bot'}`;
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble';
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      box.appendChild(row);
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function appendBotMessage(text) {
+      appendMessage('bot', text);
+    }
+
+    function handleChatSubmit(e) {
+      e.preventDefault();
+      const input = document.getElementById('chatInput');
+      const text = input.value.trim();
+      if (!text) return;
+      appendMessage('user', text);
+      input.value = '';
+
+      const matches = state.shoes.filter(s =>
+        String(s.name || '').toLowerCase().includes(text.toLowerCase()) ||
+        String(s.brand_ja || '').toLowerCase().includes(text.toLowerCase()) ||
+        String(s.brand || '').toLowerCase().includes(text.toLowerCase())
+      );
+
+      if (matches.length > 0) {
+        const names = matches.slice(0, 4).map(s => `・${s.brand_ja || s.brand} ${s.name}（¥${s.price.toLocaleString()}）`).join('\n');
+        appendBotMessage(`該当しそうなモデルはこちらです：\n${names}\n\nサイズ感やフィット感の細かいご希望があれば続けて入力してください。`);
+      } else {
+        appendBotMessage('ご希望を承りました。現在のスニーカーサイズ（例：26.5cm）や足の特徴、よく登る課題の傾向を教えていただければ、候補を絞り込みやすくなります。');
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+  </script>
+</body>
+</html>
