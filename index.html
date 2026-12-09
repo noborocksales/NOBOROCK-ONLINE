@@ -30,6 +30,13 @@
       --border-dark: rgba(255, 255, 255, 0.14);
       --accent: #C85A32;
       --accent-hover: #AD4924;
+      --accent-soft: #FFF8F5;
+      --match-high: #15803D;
+      --match-high-bg: #F0FDF4;
+      --match-mid: #B45309;
+      --match-mid-bg: #FFFBEB;
+      --match-low: #B91C1C;
+      --match-low-bg: #FEF2F2;
       --neon-red: #FF1E42;
       --neon-red-hover: #E61538;
       --neon-red-glow: rgba(255, 30, 66, 0.75);
@@ -831,7 +838,7 @@
     }
 
     /* =========================================================================
-       6. CONCIERGE FAB & CHAT DRAWER
+       6. CONCIERGE FAB & INTERACTIVE CONCIERGE DRAWER
        ========================================================================= */
     .concierge-fab {
       position: fixed;
@@ -886,7 +893,7 @@
 
     .chat-window {
       width: 100%;
-      max-width: 460px;
+      max-width: 470px;
       height: 100%;
       background-color: var(--bg-surface);
       display: flex;
@@ -902,6 +909,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
+      flex-shrink: 0;
     }
 
     .chat-top-title {
@@ -916,41 +924,32 @@
       margin-top: 2px;
     }
 
-    .chat-mode-bar {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
+    .chat-top-actions {
+      display: flex;
+      align-items: center;
       gap: 6px;
-      padding: 10px 12px;
-      background-color: #F4F4F0;
-      border-bottom: 1px solid var(--border-light);
     }
 
-    .chat-mode-btn {
-      padding: 8px 6px;
+    .chat-reset-btn {
+      padding: 5px 9px;
       border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #FFFFFF;
       font-size: 11px;
       font-weight: 700;
-      line-height: 1.3;
-      text-align: center;
-      color: var(--text-secondary);
-      background-color: #FFFFFF;
-      border: 1px solid var(--border-light);
-      transition: all 0.15s ease;
     }
 
-    .chat-mode-btn.is-active {
-      background-color: var(--accent);
-      color: #FFFFFF;
-      border-color: var(--accent);
+    .chat-reset-btn:hover {
+      background-color: rgba(255, 255, 255, 0.12);
     }
 
     .chat-messages {
       flex: 1;
       overflow-y: auto;
-      padding: 16px;
+      padding: 16px 14px 24px;
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 13px;
       background-color: #FAF9F6;
     }
 
@@ -968,13 +967,21 @@
       align-items: flex-start;
     }
 
+    .msg-sender {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      padding: 0 4px;
+    }
+
     .msg-bubble {
       max-width: 90%;
       padding: 11px 14px;
-      border-radius: 14px;
+      border-radius: 15px;
       font-size: 13px;
       line-height: 1.65;
       white-space: pre-line;
+      word-break: break-word;
     }
 
     .msg-row.is-user .msg-bubble {
@@ -988,31 +995,496 @@
       color: var(--text-primary);
       border: 1px solid var(--border-light);
       border-bottom-left-radius: 4px;
+      box-shadow: 0 2px 8px rgba(17, 17, 17, 0.04);
     }
 
-    .chat-input-form {
+    .typing-cursor::after {
+      content: '|';
+      display: inline-block;
+      margin-left: 2px;
+      color: var(--accent);
+      font-weight: 700;
+      animation: blinkCursor 0.75s infinite;
+    }
+
+    @keyframes blinkCursor {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+
+    .choices-box {
       display: flex;
+      flex-direction: column;
       gap: 8px;
-      padding: 12px;
-      border-top: 1px solid var(--border-light);
+      width: 100%;
+      max-width: 94%;
+      margin-top: 2px;
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .choice-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
       background-color: #FFFFFF;
+      border: 1.5px solid #DCDCD6;
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.15s ease;
     }
 
-    .chat-text-input {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid #D6D6D0;
-      font-size: 13px;
+    .choice-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      transform: translateX(2px);
     }
 
-    .chat-send-btn {
-      padding: 0 16px;
+    .choice-arrow {
+      color: var(--accent);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .widget-card {
+      width: 100%;
+      max-width: 95%;
+      background-color: #FFFFFF;
+      border: 1.5px solid #DCDCD6;
+      border-radius: var(--radius-md);
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 3px 12px rgba(17, 17, 17, 0.05);
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .model-picker-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .size-picker-row {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+    }
+
+    .field-select {
+      width: 100%;
+      padding: 9px 11px;
       border-radius: var(--radius-sm);
-      background-color: var(--bg-dark);
-      color: #FFFFFF;
+      border: 1.5px solid #CFCFC8;
+      background-color: #FFFFFF;
       font-size: 13px;
       font-weight: 700;
+      color: var(--text-primary);
+      cursor: pointer;
+    }
+
+    .field-select:focus {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .checkbox-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .checkbox-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: #FAF9F6;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .checkbox-item:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    .checkbox-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .validation-hint {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.4;
+    }
+
+    .primary-action-btn {
+      width: 100%;
+      padding: 10px 13px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent);
+      color: #FFFFFF;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .primary-action-btn:hover:not(:disabled) {
+      background-color: var(--accent-hover);
+    }
+
+    .primary-action-btn:disabled {
+      background-color: #B8B8B2;
+      opacity: 0.75;
+      cursor: not-allowed;
+    }
+
+    .secondary-action-btn {
+      width: 100%;
+      padding: 9px 13px;
+      border-radius: var(--radius-sm);
+      background-color: #FAF9F6;
+      color: var(--text-primary);
+      border: 1.5px solid #CFCFC8;
+      font-size: 12px;
+      font-weight: 700;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .secondary-action-btn:hover {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+    }
+
+    /* 提案シューズカード */
+    .rec-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      width: 100%;
+      max-width: 97%;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .rec-card {
+      background-color: #FFFFFF;
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-md);
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 3px 10px rgba(17, 17, 17, 0.04);
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .rec-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(200, 90, 50, 0.14);
+    }
+
+    .rec-list .rec-card:first-child {
+      border-color: var(--accent);
+      background-color: #FFFDFB;
+    }
+
+    .rec-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .rec-rank-badge {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .rec-match-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: var(--radius-pill);
+      background-color: #111111;
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .rec-match-badge .num-highlight {
+      color: #FDBA74;
+      font-size: 12.5px;
+      font-weight: 900;
+    }
+
+    .rec-body-grid {
+      display: grid;
+      grid-template-columns: 84px 1fr;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .rec-thumb-wrap {
+      width: 84px;
+      height: 84px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-light);
+      background-color: #F6F6F4;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .rec-thumb-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .rec-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .rec-brand {
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .rec-name {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .rec-price-box {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .rec-retail-price {
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .rec-retail-price.is-discounted {
+      text-decoration: line-through;
+    }
+
+    .rec-sale-price {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .rec-sale-price.is-sale {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .rec-recommended-size-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 6px 9px;
+      border-radius: var(--radius-sm);
+      background-color: var(--accent-soft);
+      border: 1px solid rgba(200, 90, 50, 0.35);
+    }
+
+    .rec-recommended-size-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .rec-recommended-size-val {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .rec-match-summary-box {
+      background-color: #FAF9F6;
+      border: 1px solid var(--border-light);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .rec-match-summary-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .rec-match-summary-title {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--text-primary);
+    }
+
+    .rec-match-pct-big {
+      font-size: 14px;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: var(--radius-pill);
+    }
+
+    .rec-match-pct-big.is-high {
+      color: var(--match-high);
+      background-color: var(--match-high-bg);
+    }
+
+    .rec-match-pct-big.is-mid {
+      color: var(--match-mid);
+      background-color: var(--match-mid-bg);
+    }
+
+    .rec-match-pct-big.is-low {
+      color: var(--match-low);
+      background-color: var(--match-low-bg);
+    }
+
+    .rec-match-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      font-size: 11px;
+      color: var(--text-secondary);
+    }
+
+    .rec-match-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .rec-match-row strong {
+      color: var(--text-primary);
+      font-weight: 800;
+    }
+
+    .status-high {
+      color: var(--match-high);
+      font-weight: 800;
+    }
+
+    .status-mid {
+      color: var(--match-mid);
+      font-weight: 800;
+    }
+
+    .status-low {
+      color: var(--match-low);
+      font-weight: 800;
+    }
+
+    .rec-meta {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .rec-meta strong {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .three-sizes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .size-pill-box {
+      padding: 5px;
+      border-radius: var(--radius-sm);
+      background-color: #F6F6F4;
+      border: 1px solid var(--border-light);
+      text-align: center;
+    }
+
+    .size-pill-box.is-highlight {
+      background-color: var(--accent-soft);
+      border: 1.5px solid var(--accent);
+    }
+
+    .size-pill-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .size-pill-box.is-highlight .size-pill-label {
+      color: var(--accent);
+      font-weight: 800;
+    }
+
+    .size-pill-val {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-top: 1px;
+    }
+
+    .size-pill-box.is-highlight .size-pill-val {
+      color: var(--accent);
+      font-weight: 900;
+    }
+
+    .rec-shop-cta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 6px;
+      border-top: 1px dashed var(--border-light);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--accent);
     }
 
     /* =========================================================================
@@ -1301,27 +1773,19 @@
   </button>
 
   <div id="chatBackdrop" class="chat-backdrop" style="display:none;">
-    <div class="chat-window" role="dialog" aria-label="クライミングシューズコンシェルジュ">
+    <div class="chat-window" role="dialog" aria-modal="true" aria-label="クライミングシューズコンシェルジュ">
       <div class="chat-top">
         <div>
           <div class="chat-top-title">クライミングシューズコンシェルジュ</div>
-          <div class="chat-top-sub">サイズ相談・モデル提案・取り置き案内</div>
+          <div class="chat-top-sub">選択式フィッティング・サイズ相談</div>
         </div>
-        <button type="button" id="closeChatBtn" class="close-x-btn" style="color:#FFFFFF;" aria-label="閉じる">&times;</button>
-      </div>
-
-      <div class="chat-mode-bar">
-        <button type="button" class="chat-mode-btn is-active" data-mode="fit">サイズ・足型相談</button>
-        <button type="button" class="chat-mode-btn" data-mode="model">モデル比較</button>
-        <button type="button" class="chat-mode-btn" data-mode="hold">取り置き・在庫</button>
+        <div class="chat-top-actions">
+          <button type="button" id="resetConciergeBtn" class="chat-reset-btn">最初から</button>
+          <button type="button" id="closeChatBtn" class="close-x-btn" style="color:#FFFFFF;" aria-label="閉じる">&times;</button>
+        </div>
       </div>
 
       <div id="chatMessages" class="chat-messages"></div>
-
-      <form id="chatForm" class="chat-input-form">
-        <input type="text" id="chatInput" class="chat-text-input" placeholder="例：26.5cmでエジプト型、柔らかめのおすすめは？" autocomplete="off" />
-        <button type="submit" class="chat-send-btn">送信</button>
-      </form>
     </div>
   </div>
 
@@ -1443,6 +1907,296 @@
       'https://assets.st-note.com/production/uploads/images/286020134/rectangle_large_type_2_e94a922ee07561d132e79da7bee586cd.jpeg?width=1240'
     ];
 
+    const SIZE_STEP_CM = {
+      EU: 20 / 30,
+      UK: 25.4 / 30,
+      US: 25.4 / 30
+    };
+
+    const BASE_CM_REF = 26.5;
+    const BASE_US_REF = 8.5;
+    const BASE_UK_REF = 7.5;
+    const BASE_EU_REF = 41.0;
+
+    const FALLBACK_CONCIERGE_SHOES = [
+      {
+        id: 'origin-vs',
+        brand: 'SCARPA',
+        brand_ja: 'SCARPA',
+        name: 'オリジン VS',
+        normal_price: 17600,
+        price: 15800,
+        category_level: 1,
+        size_unit: 'EU',
+        size_min: 38.0,
+        size_max: 44.5,
+        score_comfort: 5,
+        score_concentration: 3,
+        score_perf_hard: 3,
+        score_perf_soft: 4,
+        score_all_round: 4,
+        score_popularity: 5,
+        shape_downturn: 'flat',
+        shape_turnin: 'straight',
+        foot_traits: {
+          toe_shape: ['egyptian', 'square', 'unknown'],
+          foot_width: ['wide', 'normal', 'unknown'],
+          instep_height: ['high', 'normal', 'unknown'],
+          heel_size: ['large', 'normal', 'unknown']
+        },
+        scene_scores: { bouldering_indoor: 4, lead_indoor: 5 },
+        official_overview: '足入れがやさしく癖が少ないため、初めての1足目でも痛みが出にくく安定して登れます。'
+      },
+      {
+        id: 'engage-vcs',
+        brand: 'UNPARALLEL',
+        brand_ja: 'UNPARALLEL',
+        name: 'エンゲージ VCS',
+        normal_price: 16940,
+        price: 15400,
+        category_level: 2,
+        size_unit: 'US',
+        size_min: 7.5,
+        size_max: 11.5,
+        score_comfort: 4,
+        score_concentration: 3,
+        score_perf_hard: 3,
+        score_perf_soft: 4,
+        score_all_round: 4,
+        score_popularity: 4,
+        shape_downturn: 'flat',
+        shape_turnin: 'straight',
+        foot_traits: {
+          toe_shape: ['egyptian', 'greek', 'unknown'],
+          foot_width: ['normal', 'narrow', 'unknown'],
+          instep_height: ['normal', 'low', 'unknown'],
+          heel_size: ['normal', 'small', 'unknown']
+        },
+        scene_scores: { bouldering_indoor: 4, lead_indoor: 4 },
+        official_overview: '価格と履き心地のバランスに優れ、癖のないラストで最初の1足として扱いやすいモデルです。'
+      },
+      {
+        id: 'veloce',
+        brand: 'SCARPA',
+        brand_ja: 'SCARPA',
+        name: 'ベローチェ',
+        normal_price: 25300,
+        price: 22770,
+        category_level: 3,
+        size_unit: 'EU',
+        size_min: 38.0,
+        size_max: 43.5,
+        score_comfort: 5,
+        score_concentration: 4,
+        score_perf_hard: 3,
+        score_perf_soft: 5,
+        score_all_round: 4,
+        score_popularity: 4,
+        shape_downturn: 'mild',
+        shape_turnin: 'mild',
+        foot_traits: {
+          toe_shape: ['egyptian', 'square', 'unknown'],
+          foot_width: ['wide', 'normal', 'unknown'],
+          instep_height: ['high', 'normal', 'unknown'],
+          heel_size: ['normal', 'large', 'unknown']
+        },
+        scene_scores: { bouldering_indoor: 5, lead_indoor: 4 },
+        official_overview: '非常にしなやかな設計と高いグリップ力で、長時間のセッションや快適性を重視する方に適しています。'
+      },
+      {
+        id: 'kuboid',
+        brand: 'LA SPORTIVA',
+        brand_ja: 'LA SPORTIVA',
+        name: 'クボ',
+        normal_price: 25300,
+        price: 24200,
+        category_level: 4,
+        size_unit: 'EU',
+        size_min: 38.0,
+        size_max: 44.0,
+        score_comfort: 4,
+        score_concentration: 5,
+        score_perf_hard: 4,
+        score_perf_soft: 5,
+        score_all_round: 5,
+        score_popularity: 5,
+        shape_downturn: 'mild',
+        shape_turnin: 'mild',
+        foot_traits: {
+          toe_shape: ['egyptian', 'greek', 'unknown'],
+          foot_width: ['normal', 'narrow', 'unknown'],
+          instep_height: ['normal', 'unknown'],
+          heel_size: ['normal', 'small', 'unknown']
+        },
+        scene_scores: { bouldering_indoor: 4, lead_indoor: 5, bouldering_outdoor: 4, lead_outdoor: 4 },
+        official_overview: 'つま先のフィット感とエッジング・オールラウンド性能のバランスが高く、ステップアップ期に最適です。'
+      },
+      {
+        id: 'skwama',
+        brand: 'LA SPORTIVA',
+        brand_ja: 'LA SPORTIVA',
+        name: 'スクワマ',
+        normal_price: 28600,
+        price: 26400,
+        category_level: 5,
+        size_unit: 'EU',
+        size_min: 37.0,
+        size_max: 43.5,
+        score_comfort: 3,
+        score_concentration: 5,
+        score_perf_hard: 5,
+        score_perf_soft: 5,
+        score_all_round: 5,
+        score_popularity: 5,
+        shape_downturn: 'strong',
+        shape_turnin: 'strong',
+        foot_traits: {
+          toe_shape: ['egyptian', 'greek', 'unknown'],
+          foot_width: ['wide', 'normal', 'unknown'],
+          instep_height: ['low', 'normal', 'unknown'],
+          heel_size: ['small', 'normal', 'unknown']
+        },
+        scene_scores: { bouldering_indoor: 5, bouldering_outdoor: 5 },
+        official_overview: '高い柔軟性とダウントゥ・ターンイン形状で、細かいホールドや傾斜課題でも高いパフォーマンスを発揮します。'
+      },
+      {
+        id: 'instinct-vsr',
+        brand: 'SCARPA',
+        brand_ja: 'SCARPA',
+        name: 'インスティンクト VSR',
+        normal_price: 27500,
+        price: 25850,
+        category_level: 4,
+        size_unit: 'UK',
+        size_min: 5.5,
+        size_max: 10.5,
+        score_comfort: 4,
+        score_concentration: 5,
+        score_perf_hard: 5,
+        score_perf_soft: 5,
+        score_all_round: 5,
+        score_popularity: 5,
+        shape_downturn: 'mild',
+        shape_turnin: 'mild',
+        foot_traits: {
+          toe_shape: ['greek', 'square', 'egyptian', 'unknown'],
+          foot_width: ['wide', 'normal', 'unknown'],
+          instep_height: ['normal', 'high', 'unknown'],
+          heel_size: ['normal', 'small', 'unknown']
+        },
+        scene_scores: { bouldering_indoor: 5, lead_indoor: 5, bouldering_outdoor: 5, lead_outdoor: 4 },
+        official_overview: 'エッジング・スメアリング・ヒールフックまで高水準でこなす定番オールラウンドモデルです。'
+      }
+    ].map(normalizeShoe);
+
+    const SCENE_OPTIONS = [
+      { key: 'bouldering_indoor', label: 'ボルダリング（インドア）' },
+      { key: 'lead_indoor', label: 'リード（インドア）' },
+      { key: 'bouldering_outdoor', label: 'ボルダリング（外岩）' },
+      { key: 'lead_outdoor', label: 'リード（外岩）' },
+      { key: 'multi_pitch', label: 'マルチピッチ' },
+      { key: 'alpine', label: 'アルパイン' },
+      { key: 'crack', label: 'クラック' }
+    ];
+
+    const TOE_SHAPE_CHOICES = [
+      { value: 'egyptian', label: 'エジプト型（親指が最も長い）' },
+      { value: 'greek', label: 'ギリシャ型（人差し指が最も長い）' },
+      { value: 'square', label: 'スクエア型（全ての指がほぼ同じ長さ）' },
+      { value: 'unknown', label: '分からない' }
+    ];
+
+    const FOOT_WIDTH_CHOICES = [
+      { value: 'wide', label: '広め' },
+      { value: 'normal', label: '普通' },
+      { value: 'narrow', label: '細め' },
+      { value: 'unknown', label: '分からない' }
+    ];
+
+    const INSTEP_HEIGHT_CHOICES = [
+      { value: 'high', label: '高め' },
+      { value: 'normal', label: '普通' },
+      { value: 'low', label: '低め' },
+      { value: 'unknown', label: '分からない' }
+    ];
+
+    const HEEL_SIZE_CHOICES = [
+      { value: 'large', label: '大きめ' },
+      { value: 'normal', label: '普通' },
+      { value: 'small', label: '小さめ' },
+      { value: 'unknown', label: '分からない' }
+    ];
+
+    const ALL_PRIORITY_LABELS = {
+      budget: '予算',
+      comfort: '快適性',
+      concentration: '集約力',
+      small_hold: 'エッジング/小ホールド',
+      grip: 'グリップ力',
+      all_round: 'オールラウンド',
+      foot_shape: '足型適合',
+      shoe_shape: '形状（ダウントゥ/ターンイン）',
+      popularity: '人気度'
+    };
+
+    const SIZE_NUMBER_CHOICES = [
+      '22.0', '22.5', '23.0', '23.5', '24.0', '24.5',
+      '25.0', '25.5', '26.0', '26.5', '27.0', '27.5', '28.0', '28.5',
+      '36.0', '36.5', '37.0', '37.5', '38.0', '38.5', '39.0', '39.5',
+      '40.0', '40.5', '41.0', '41.5', '42.0', '42.5', '43.0', '43.5', '44.0', '44.5',
+      '6.0', '6.5', '7.0', '7.5', '8.0', '8.5', '9.0', '9.5', '10.0', '10.5', '11.0', '11.5', '12.0'
+    ];
+
+    const SIZE_UNIT_CHOICES = ['cm', 'EU', 'US', 'UK'];
+
+    function getPriorityOptionsForExperience(experienceId) {
+      if (experienceId === 'experienced_multiple') {
+        return [
+          { key: 'budget', label: '予算を優先したい' },
+          { key: 'comfort', label: '快適性を優先したい' },
+          { key: 'concentration', label: '集約力を重視したい' },
+          { key: 'small_hold', label: 'エッジング力を重視したい' },
+          { key: 'grip', label: 'グリップ力を重視したい' },
+          { key: 'all_round', label: 'オールラウンドを重視したい' },
+          { key: 'foot_shape', label: '足型を優先したい' },
+          { key: 'shoe_shape', label: '形状（ダウントゥ、ターンイン）から選びたい' },
+          { key: 'popularity', label: '人気なモデルから選びたい' }
+        ];
+      }
+
+      const options = [
+        { key: 'budget', label: '予算を優先したい' },
+        { key: 'comfort', label: '快適性を優先したい' }
+      ];
+
+      if (experienceId === 'step_up') {
+        options.push({ key: 'concentration', label: '集約力を優先したい' });
+      }
+
+      options.push(
+        { key: 'small_hold', label: '小さいホールドに乗りたい' },
+        { key: 'grip', label: '滑りにくさ（グリップ力）を優先したい' },
+        { key: 'foot_shape', label: '足型を優先したい' },
+        { key: 'shoe_shape', label: '形状（ダウントゥ、ターンイン）から選びたい' },
+        { key: 'popularity', label: '人気なモデルから選びたい' }
+      );
+
+      return options;
+    }
+
+    function createShoePlaceholderSvg(brand, name) {
+      const safeBrand = String(brand || '').replace(/[<>&"']/g, '');
+      const safeName = String(name || '').replace(/[<>&"']/g, '');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+        <rect width="240" height="240" fill="#F2F1EC"/>
+        <path d="M36 156 C52 126, 94 114, 134 118 C164 121, 192 132, 206 150 C212 158, 206 168, 192 170 L46 170 C36 170, 31 163, 36 156 Z" fill="#C85A32" opacity="0.88"/>
+        <path d="M42 162 L198 162 L194 171 L44 171 Z" fill="#181818"/>
+        <text x="120" y="64" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="700" fill="#5E5E5A">${safeBrand}</text>
+        <text x="120" y="86" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="800" fill="#111111">${safeName}</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=UTF-8,${encodeURIComponent(svg)}`;
+    }
+
     const state = {
       shoes: [],
       selectedBrand: 'ALL',
@@ -1453,8 +2207,37 @@
       activeImageIndex: 0,
       cart: [],
       user: null,
-      chatMode: 'fit',
       syncNote: ''
+    };
+
+    const conciergeState = {
+      requirement: null,
+      selectedInterestedShoe: null,
+      interestedSubIntent: null,
+      experience: null,
+      sneakerSizeValue: '26.5',
+      sneakerSizeUnit: 'cm',
+      sneakerFit: 'just',
+      scenes: [],
+      priorities: [],
+      budgetLimit: 'all',
+      footProfile: {
+        toeShape: 'egyptian',
+        footWidth: 'normal',
+        instepHeight: 'normal',
+        heelSize: 'normal'
+      },
+      shapeProfile: {
+        downturn: null,
+        turnin: null
+      }
+    };
+
+    const typingEngine = {
+      queue: [],
+      busy: false,
+      timer: null,
+      flushCurrent: null
     };
 
     document.addEventListener('DOMContentLoaded', () => {
@@ -1495,18 +2278,10 @@
 
       document.getElementById('conciergeFab').addEventListener('click', () => openChat());
       document.getElementById('closeChatBtn').addEventListener('click', () => closeChat());
+      document.getElementById('resetConciergeBtn').addEventListener('click', () => startConciergeConversation());
       document.getElementById('chatBackdrop').addEventListener('click', (e) => {
         if (e.target.id === 'chatBackdrop') closeChat();
       });
-      document.querySelectorAll('.chat-mode-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          document.querySelectorAll('.chat-mode-btn').forEach(b => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          state.chatMode = btn.dataset.mode;
-          appendBotMessage(getModeGreeting(state.chatMode));
-        });
-      });
-      document.getElementById('chatForm').addEventListener('submit', handleChatSubmit);
 
       document.getElementById('closeHoldModalBtn').addEventListener('click', closeHoldModal);
       document.getElementById('holdModalBackdrop').addEventListener('click', (e) => {
@@ -1643,7 +2418,23 @@
         images,
         official_overview: String(raw.official_overview || raw.description || '').trim(),
         official_specs: String(raw.official_specs || '').trim(),
-        note_url: String(raw.note_url || raw.noteUrl || '').trim()
+        note_url: String(raw.note_url || raw.noteUrl || '').trim(),
+        category_level: parseNumOrNull(raw.category_level ?? raw.categoryLevel) ?? 3,
+        score_comfort: parseNumOrNull(raw.score_comfort) ?? 4,
+        score_concentration: parseNumOrNull(raw.score_concentration ?? raw.score_focus) ?? 4,
+        score_perf_hard: parseNumOrNull(raw.score_perf_hard) ?? 4,
+        score_perf_soft: parseNumOrNull(raw.score_perf_soft) ?? 4,
+        score_all_round: parseNumOrNull(raw.score_all_round) ?? 4,
+        score_popularity: parseNumOrNull(raw.score_popularity) ?? 4,
+        shape_downturn: raw.shape_downturn || raw.downturn || 'mild',
+        shape_turnin: raw.shape_turnin || raw.turnin || 'mild',
+        foot_traits: raw.foot_traits || {
+          toe_shape: ['egyptian', 'greek', 'square', 'unknown'],
+          foot_width: ['wide', 'normal', 'narrow', 'unknown'],
+          instep_height: ['high', 'normal', 'low', 'unknown'],
+          heel_size: ['large', 'normal', 'small', 'unknown']
+        },
+        scene_scores: raw.scene_scores || {}
       };
     }
 
@@ -1858,7 +2649,9 @@
     }
 
     function switchToDetail(shoeId) {
-      const shoe = state.shoes.find(s => String(s.id) === String(shoeId));
+      const db = getConciergeShoesDb();
+      const shoe = state.shoes.find(s => String(s.id) === String(shoeId))
+        || db.find(s => String(s.id) === String(shoeId));
       if (!shoe) return;
 
       state.viewMode = 'detail';
@@ -1876,7 +2669,9 @@
     }
 
     function renderShoeDetail(shoeId) {
-      const shoe = state.shoes.find(s => String(s.id) === String(shoeId));
+      const db = getConciergeShoesDb();
+      const shoe = state.shoes.find(s => String(s.id) === String(shoeId))
+        || db.find(s => String(s.id) === String(shoeId));
       const detailView = document.getElementById('detailView');
       if (!shoe || !detailView) return;
 
@@ -2013,8 +2808,7 @@
       }
 
       document.getElementById('detailConsultBtn').addEventListener('click', () => {
-        const szLabel = state.selectedSize !== null ? `${unitPrefix}${formatSizeVal(state.selectedSize)}` : '未選択';
-        openChat(`「${shoe.name}」（選択サイズ: ${szLabel}）のサイズ感やフィット感について相談したいです。`);
+        openChat(shoe);
       });
 
       document.getElementById('detailAddCartBtn').addEventListener('click', () => {
@@ -2226,69 +3020,1335 @@
       document.getElementById('menuDrawerBackdrop').style.display = 'none';
     }
 
-    function openChat(prefillText) {
+    /* =========================================================================
+       8. CONCIERGE LOGIC (COMPLETE VERSION)
+       ========================================================================= */
+    function getConciergeShoesDb() {
+      return state.shoes.length > 0 ? state.shoes : FALLBACK_CONCIERGE_SHOES;
+    }
+
+    function openChat(prefillShoe = null) {
       const backdrop = document.getElementById('chatBackdrop');
-      const messages = document.getElementById('chatMessages');
       backdrop.style.display = 'flex';
-      if (messages.children.length === 0) {
-        appendBotMessage(getModeGreeting(state.chatMode));
+
+      if (prefillShoe) {
+        startConciergeConversation(prefillShoe);
+      } else if (document.getElementById('chatMessages').children.length === 0) {
+        startConciergeConversation(null);
       }
-      if (prefillText) {
-        document.getElementById('chatInput').value = prefillText;
-      }
-      document.getElementById('chatInput').focus();
     }
 
     function closeChat() {
+      clearTypingEngine();
       document.getElementById('chatBackdrop').style.display = 'none';
     }
 
-    function getModeGreeting(mode) {
-      if (mode === 'model') {
-        return 'モデル比較モードです。気になるブランドや「柔らかめ」「ダウントウ」「エントリー向け」などの条件を送ってください。';
+    function clearTypingEngine() {
+      typingEngine.queue = [];
+      typingEngine.busy = false;
+      if (typingEngine.timer) {
+        clearTimeout(typingEngine.timer);
+        typingEngine.timer = null;
       }
-      if (mode === 'hold') {
-        return '取り置き・在庫案内モードです。希望のモデル名やサイズ、受取店舗（渋谷店 / 浅草店）をお知らせください。';
+      if (typeof typingEngine.flushCurrent === 'function') {
+        typingEngine.flushCurrent();
+        typingEngine.flushCurrent = null;
       }
-      return 'サイズ・足型相談モードです。普段のスニーカーサイズ（cm）や足型（エジプト型・ギリシャ型・スクエア型）、重視する履き心地を教えてください。';
+      const box = document.getElementById('chatMessages');
+      if (box) box.innerHTML = '';
     }
 
-    function appendMessage(role, text) {
+    function enqueueBotMessage(text, options = {}) {
+      const { speed = 20, onComplete = null } = options;
+      typingEngine.queue.push({ text, speed, onComplete });
+      if (!typingEngine.busy) {
+        processNextBotMessage();
+      }
+    }
+
+    function processNextBotMessage() {
+      const item = typingEngine.queue.shift();
+      if (!item) {
+        typingEngine.busy = false;
+        typingEngine.flushCurrent = null;
+        return;
+      }
+
+      typingEngine.busy = true;
       const box = document.getElementById('chatMessages');
+      if (!box) {
+        typingEngine.busy = false;
+        return;
+      }
+
       const row = document.createElement('div');
-      row.className = `msg-row ${role === 'user' ? 'is-user' : 'is-bot'}`;
+      row.className = 'msg-row is-bot';
+
+      const sender = document.createElement('div');
+      sender.className = 'msg-sender';
+      sender.textContent = 'コンシェルジュ';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'msg-bubble typing-cursor';
+      bubble.textContent = '';
+
+      row.appendChild(sender);
+      row.appendChild(bubble);
+      box.appendChild(row);
+
+      const chars = Array.from(String(item.text || ''));
+      let index = 0;
+      let done = false;
+
+      const completeNow = () => {
+        if (done) return;
+        done = true;
+        if (typingEngine.timer) {
+          clearTimeout(typingEngine.timer);
+          typingEngine.timer = null;
+        }
+        typingEngine.flushCurrent = null;
+        bubble.textContent = item.text || '';
+        bubble.classList.remove('typing-cursor');
+        box.scrollTop = box.scrollHeight;
+
+        if (typeof item.onComplete === 'function') {
+          item.onComplete(box);
+        }
+        processNextBotMessage();
+      };
+
+      typingEngine.flushCurrent = completeNow;
+
+      const tick = () => {
+        if (done) return;
+        if (index < chars.length) {
+          bubble.textContent += chars[index++];
+          box.scrollTop = box.scrollHeight;
+          typingEngine.timer = setTimeout(tick, item.speed);
+        } else {
+          completeNow();
+        }
+      };
+
+      tick();
+    }
+
+    function appendUserMessage(text) {
+      const box = document.getElementById('chatMessages');
+      if (!box) return;
+
+      const row = document.createElement('div');
+      row.className = 'msg-row is-user';
+
       const bubble = document.createElement('div');
       bubble.className = 'msg-bubble';
       bubble.textContent = text;
+
       row.appendChild(bubble);
       box.appendChild(row);
       box.scrollTop = box.scrollHeight;
     }
 
-    function appendBotMessage(text) {
-      appendMessage('bot', text);
+    function renderSingleChoices(container, choices, onSelect) {
+      const wrap = document.createElement('div');
+      wrap.className = 'choices-box';
+
+      choices.forEach(choice => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'choice-btn';
+        btn.innerHTML = `
+          <span>${escapeHtml(choice.label)}</span>
+          <span class="choice-arrow" aria-hidden="true">&rsaquo;</span>
+        `;
+        btn.addEventListener('click', () => {
+          wrap.remove();
+          appendUserMessage(choice.label);
+          onSelect(choice);
+        });
+        wrap.appendChild(btn);
+      });
+
+      container.appendChild(wrap);
+      container.scrollTop = container.scrollHeight;
     }
 
-    function handleChatSubmit(e) {
-      e.preventDefault();
-      const input = document.getElementById('chatInput');
-      const text = input.value.trim();
-      if (!text) return;
-      appendMessage('user', text);
-      input.value = '';
+    function renderMultiCheckboxes(container, options, buttonText, onSubmit, config = {}) {
+      const { minSelect = 0 } = config;
+      const card = document.createElement('div');
+      card.className = 'widget-card';
 
-      const matches = state.shoes.filter(s =>
-        String(s.name || '').toLowerCase().includes(text.toLowerCase()) ||
-        String(s.brand_ja || '').toLowerCase().includes(text.toLowerCase()) ||
-        String(s.brand || '').toLowerCase().includes(text.toLowerCase())
+      const itemsHtml = options.map(opt => `
+        <label class="checkbox-item">
+          <input type="checkbox" name="conciergeMulti" value="${escapeHtml(opt.key)}" data-label="${escapeHtml(opt.label)}" />
+          <span>${escapeHtml(opt.label)}</span>
+        </label>
+      `).join('');
+
+      const hintHtml = minSelect > 0
+        ? `<div class="validation-hint" data-role="minHint">※ ${minSelect}つ以上選択してください（現在 0個選択中）</div>`
+        : '';
+
+      card.innerHTML = `
+        <div class="checkbox-grid">${itemsHtml}</div>
+        ${hintHtml}
+        <button type="button" class="primary-action-btn">${escapeHtml(buttonText)}</button>
+      `;
+
+      container.appendChild(card);
+      container.scrollTop = container.scrollHeight;
+
+      const submitBtn = card.querySelector('.primary-action-btn');
+      const hintEl = card.querySelector('[data-role="minHint"]');
+      const checkboxes = Array.from(card.querySelectorAll('input[name="conciergeMulti"]'));
+
+      const syncButtonState = () => {
+        const count = checkboxes.filter(cb => cb.checked).length;
+        if (minSelect > 0) {
+          const valid = count >= minSelect;
+          submitBtn.disabled = !valid;
+          if (hintEl) {
+            hintEl.textContent = valid
+              ? `選択済み：${count}項目（次へ進めます）`
+              : `※ ${minSelect}つ以上選択してください（現在 ${count}個選択中）`;
+          }
+        }
+      };
+
+      checkboxes.forEach(cb => cb.addEventListener('change', syncButtonState));
+      syncButtonState();
+
+      submitBtn.addEventListener('click', () => {
+        const checked = checkboxes.filter(cb => cb.checked);
+        if (checked.length < minSelect) return;
+
+        const keys = checked.map(cb => cb.value);
+        const labels = checked.map(cb => cb.dataset.label);
+
+        card.remove();
+        appendUserMessage(labels.length > 0 ? labels.join(' / ') : '特に指定なし');
+        onSubmit(keys, labels);
+      });
+    }
+
+    function startConciergeConversation(prefillShoe = null) {
+      clearTypingEngine();
+      conciergeState.requirement = null;
+      conciergeState.selectedInterestedShoe = null;
+      conciergeState.interestedSubIntent = null;
+      conciergeState.experience = null;
+      conciergeState.sneakerFit = 'just';
+      conciergeState.scenes = [];
+      conciergeState.priorities = [];
+      conciergeState.budgetLimit = 'all';
+      conciergeState.footProfile = {
+        toeShape: 'egyptian',
+        footWidth: 'normal',
+        instepHeight: 'normal',
+        heelSize: 'normal'
+      };
+      conciergeState.shapeProfile = {
+        downturn: null,
+        turnin: null
+      };
+
+      if (prefillShoe) {
+        conciergeState.requirement = 'interested_model';
+        conciergeState.selectedInterestedShoe = prefillShoe;
+        enqueueBotMessage(
+          `こんにちは。NOBOROCK ONLINE クライミングシューズコンシェルジュです。${prefillShoe.brand_ja || prefillShoe.brand} ${prefillShoe.name} についてご案内します。`,
+          {
+            onComplete: () => {
+              appendUserMessage(`${prefillShoe.brand_ja || prefillShoe.brand} ${prefillShoe.name}`);
+              askInterestedSubIntentQuestion(prefillShoe);
+            }
+          }
+        );
+        return;
+      }
+
+      enqueueBotMessage(
+        'こんにちは。NOBOROCK ONLINE クライミングシューズコンシェルジュです。ご要件を以下よりお選びください。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'by_condition', label: '希望の条件にあったクライミングシューズを探す。' },
+              { id: 'interested_model', label: '気になっているシューズについて相談したい。' },
+              { id: 'size_consult', label: 'サイズについて相談したい。' }
+            ], handleRequirementSelected);
+          }
+        }
+      );
+    }
+
+    function handleRequirementSelected(choice) {
+      conciergeState.requirement = choice.id;
+      if (choice.id === 'interested_model') {
+        askInterestedShoeQuestion();
+      } else {
+        askExperienceQuestion();
+      }
+    }
+
+    function askInterestedShoeQuestion() {
+      const db = getConciergeShoesDb();
+      const brands = Array.from(new Set(db.map(s => String(s.brand_ja || s.brand || '').trim()).filter(Boolean)));
+
+      enqueueBotMessage(
+        'あなたが気になっているシューズについてご回答ください。',
+        {
+          onComplete: (box) => {
+            const card = document.createElement('div');
+            card.className = 'widget-card';
+
+            const brandOptionsHtml = [
+              `<option value="">すべてのブランドから選ぶ</option>`,
+              ...brands.map(b => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`)
+            ].join('');
+
+            card.innerHTML = `
+              <div class="model-picker-stack">
+                <div>
+                  <label class="field-label" for="interestedBrandSelect">ブランド名</label>
+                  <select id="interestedBrandSelect" class="field-select">${brandOptionsHtml}</select>
+                </div>
+                <div>
+                  <label class="field-label" for="interestedModelSelect">商品名</label>
+                  <select id="interestedModelSelect" class="field-select"></select>
+                </div>
+              </div>
+              <button type="button" id="confirmInterestedModelBtn" class="primary-action-btn">このシューズで相談する</button>
+              <button type="button" id="undecidedInterestedModelBtn" class="secondary-action-btn">まだ決まっていない</button>
+            `;
+
+            box.appendChild(card);
+            box.scrollTop = box.scrollHeight;
+
+            const brandSelect = document.getElementById('interestedBrandSelect');
+            const modelSelect = document.getElementById('interestedModelSelect');
+
+            const populateModels = () => {
+              const selectedBrand = brandSelect.value;
+              const filtered = selectedBrand
+                ? db.filter(s => String(s.brand_ja || s.brand || '').trim() === selectedBrand)
+                : db;
+
+              modelSelect.innerHTML = filtered.map(shoe => {
+                const bName = String(shoe.brand_ja || shoe.brand || '');
+                const label = selectedBrand ? String(shoe.name || '') : `${bName} ${String(shoe.name || '')}`;
+                return `<option value="${escapeHtml(shoe.id)}">${escapeHtml(label)}</option>`;
+              }).join('');
+            };
+
+            brandSelect.addEventListener('change', populateModels);
+            populateModels();
+
+            document.getElementById('confirmInterestedModelBtn').addEventListener('click', () => {
+              const chosenId = modelSelect.value;
+              const matchedShoe = db.find(s => String(s.id) === String(chosenId)) || db[0];
+              conciergeState.selectedInterestedShoe = matchedShoe;
+
+              card.remove();
+              appendUserMessage(`${matchedShoe.brand_ja || matchedShoe.brand} ${matchedShoe.name}`);
+              askInterestedSubIntentQuestion(matchedShoe);
+            });
+
+            document.getElementById('undecidedInterestedModelBtn').addEventListener('click', () => {
+              conciergeState.selectedInterestedShoe = null;
+              card.remove();
+              appendUserMessage('まだ決まっていない');
+              askExperienceQuestion();
+            });
+          }
+        }
+      );
+    }
+
+    function askInterestedSubIntentQuestion(shoe) {
+      const bName = shoe.brand_ja || shoe.brand;
+      enqueueBotMessage(
+        `${bName} ${shoe.name} について、どのような確認をご希望ですか？`,
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'find_size', label: 'サイズを特定したい' },
+              { id: 'check_foot_fit', label: '自分の足型に合っているのか確認したい' },
+              { id: 'check_features', label: 'このシューズの特徴について確認したい' }
+            ], (choice) => {
+              conciergeState.interestedSubIntent = choice.id;
+              if (choice.id === 'find_size') {
+                askSneakerSizeQuestion(() => {
+                  askSneakerFitQuestion(() => {
+                    recommendSingleInterestedShoe(shoe);
+                  });
+                });
+              } else if (choice.id === 'check_foot_fit') {
+                askFootFitCheckQuestion(shoe);
+              } else {
+                showShoeFeaturesResult(shoe);
+              }
+            });
+          }
+        }
+      );
+    }
+
+    function askFootFitCheckQuestion(shoe) {
+      enqueueBotMessage(
+        'あなたの足型について教えてください。',
+        {
+          onComplete: (box) => {
+            const card = document.createElement('div');
+            card.className = 'widget-card';
+
+            const makeOpts = (arr, selectedVal) => arr.map(o => {
+              const sel = o.value === selectedVal ? 'selected' : '';
+              return `<option value="${escapeHtml(o.value)}" ${sel}>${escapeHtml(o.label)}</option>`;
+            }).join('');
+
+            card.innerHTML = `
+              <div class="model-picker-stack">
+                <div>
+                  <label class="field-label" for="footToeSelect">足型</label>
+                  <select id="footToeSelect" class="field-select">${makeOpts(TOE_SHAPE_CHOICES, conciergeState.footProfile.toeShape)}</select>
+                </div>
+                <div>
+                  <label class="field-label" for="footWidthSelect">足幅</label>
+                  <select id="footWidthSelect" class="field-select">${makeOpts(FOOT_WIDTH_CHOICES, conciergeState.footProfile.footWidth)}</select>
+                </div>
+                <div>
+                  <label class="field-label" for="footInstepSelect">甲高</label>
+                  <select id="footInstepSelect" class="field-select">${makeOpts(INSTEP_HEIGHT_CHOICES, conciergeState.footProfile.instepHeight)}</select>
+                </div>
+                <div>
+                  <label class="field-label" for="footHeelSelect">踵</label>
+                  <select id="footHeelSelect" class="field-select">${makeOpts(HEEL_SIZE_CHOICES, conciergeState.footProfile.heelSize)}</select>
+                </div>
+              </div>
+              <button type="button" id="confirmFootFitBtn" class="primary-action-btn">足型を確定してスニーカーサイズへ</button>
+            `;
+
+            box.appendChild(card);
+            box.scrollTop = box.scrollHeight;
+
+            document.getElementById('confirmFootFitBtn').addEventListener('click', () => {
+              const toeVal = document.getElementById('footToeSelect').value;
+              const widthVal = document.getElementById('footWidthSelect').value;
+              const instepVal = document.getElementById('footInstepSelect').value;
+              const heelVal = document.getElementById('footHeelSelect').value;
+
+              conciergeState.footProfile = {
+                toeShape: toeVal,
+                footWidth: widthVal,
+                instepHeight: instepVal,
+                heelSize: heelVal
+              };
+
+              const toeLabel = TOE_SHAPE_CHOICES.find(x => x.value === toeVal)?.label || toeVal;
+              const widthLabel = FOOT_WIDTH_CHOICES.find(x => x.value === widthVal)?.label || widthVal;
+              const instepLabel = INSTEP_HEIGHT_CHOICES.find(x => x.value === instepVal)?.label || instepVal;
+              const heelLabel = HEEL_SIZE_CHOICES.find(x => x.value === heelVal)?.label || heelVal;
+
+              card.remove();
+              appendUserMessage(`足型：${toeLabel} / 幅：${widthLabel} / 甲高：${instepLabel} / 踵：${heelLabel}`);
+
+              const result = evaluateFootTraitCompatibility(shoe, conciergeState.footProfile);
+              askSneakerSizeQuestion(() => {
+                askSneakerFitQuestion(() => {
+                  showFootFitMatchResult(shoe, result);
+                });
+              });
+            });
+          }
+        }
+      );
+    }
+
+    function evaluateFootTraitCompatibility(shoe, fp) {
+      const traits = shoe.foot_traits || {};
+      const items = [
+        {
+          label: '足型',
+          userVal: fp.toeShape,
+          userText: TOE_SHAPE_CHOICES.find(x => x.value === fp.toeShape)?.label || fp.toeShape,
+          allowed: Array.isArray(traits.toe_shape) ? traits.toe_shape : []
+        },
+        {
+          label: '足幅',
+          userVal: fp.footWidth,
+          userText: FOOT_WIDTH_CHOICES.find(x => x.value === fp.footWidth)?.label || fp.footWidth,
+          allowed: Array.isArray(traits.foot_width) ? traits.foot_width : []
+        },
+        {
+          label: '甲高',
+          userVal: fp.instepHeight,
+          userText: INSTEP_HEIGHT_CHOICES.find(x => x.value === fp.instepHeight)?.label || fp.instepHeight,
+          allowed: Array.isArray(traits.instep_height) ? traits.instep_height : []
+        },
+        {
+          label: '踵',
+          userVal: fp.heelSize,
+          userText: HEEL_SIZE_CHOICES.find(x => x.value === fp.heelSize)?.label || fp.heelSize,
+          allowed: Array.isArray(traits.heel_size) ? traits.heel_size : []
+        }
+      ];
+
+      let earned = 0;
+      const maxPerItem = 5;
+      const rows = items.map(it => {
+        let score = 3;
+        let pct = 60;
+        let statusText = '部分適合';
+        let toneClass = 'status-mid';
+
+        if (it.userVal === 'unknown') {
+          score = 3;
+          pct = 60;
+          statusText = '未確認';
+          toneClass = 'status-mid';
+        } else if (it.allowed.includes(it.userVal)) {
+          score = 5;
+          pct = 100;
+          statusText = '適合';
+          toneClass = 'status-high';
+        } else if (it.allowed.includes('unknown')) {
+          score = 3;
+          pct = 60;
+          statusText = '標準適合';
+          toneClass = 'status-mid';
+        } else {
+          score = 1;
+          pct = 20;
+          statusText = '要試着';
+          toneClass = 'status-low';
+        }
+        earned += score;
+        return { label: it.label, userText: it.userText, pct, statusText, toneClass };
+      });
+
+      const matchPercent = Math.round((earned / (items.length * maxPerItem)) * 100);
+      return { matchPercent, rows };
+    }
+
+    function showFootFitMatchResult(shoe, result) {
+      const threeSizes = proposeThreeSizes(
+        shoe,
+        conciergeState.sneakerSizeValue,
+        conciergeState.sneakerSizeUnit,
+        false,
+        conciergeState.sneakerFit
+      );
+      const bName = shoe.brand_ja || shoe.brand;
+      const sneakerSummary = `スニーカー ${conciergeState.sneakerSizeValue} ${conciergeState.sneakerSizeUnit}`;
+
+      enqueueBotMessage(
+        `${bName} ${shoe.name} の足型一致率と、${sneakerSummary} をもと算出した推奨サイズをカードにまとめました。カードをタップすると商品ページを開きます。`,
+        {
+          speed: 18,
+          onComplete: (box) => {
+            const listEl = document.createElement('div');
+            listEl.className = 'rec-list';
+
+            const cardEl = buildShoeRecommendationCard(shoe, {
+              rankLabel: '足型＆サイズ診断',
+              badgeText: `足型一致率 ${result.matchPercent}%`,
+              matchPercent: result.matchPercent,
+              matchSummaryTitle: '足型データベース一致率',
+              matchRows: result.rows.map(r => ({
+                left: `${r.label}（${r.userText}）`,
+                rightHtml: `<span class="${r.toneClass}">${r.statusText} <strong>${r.pct}%</strong></span>`
+              })),
+              threeSizes,
+              highlightKey: 'just',
+              extraMeta: shoe.official_overview || ''
+            });
+
+            listEl.appendChild(cardEl);
+            box.appendChild(listEl);
+            box.scrollTop = box.scrollHeight;
+          }
+        }
+      );
+    }
+
+    function showShoeFeaturesResult(shoe) {
+      const bName = shoe.brand_ja || shoe.brand;
+      const downturnMap = {
+        flat: 'フラット（ダウントゥなし）',
+        mild: 'マイルドダウントゥ（緩やか）',
+        strong: '強めダウントゥ'
+      };
+      const turninMap = {
+        straight: 'ストレート（ターンイン弱め）',
+        mild: 'ややターンイン',
+        strong: '強めターンイン'
+      };
+
+      const dtLabel = downturnMap[shoe.shape_downturn] || shoe.shape_downturn || '標準';
+      const tiLabel = turninMap[shoe.shape_turnin] || shoe.shape_turnin || '標準';
+
+      const scoresSummary = [
+        `快適性 <strong>★${Number(shoe.score_comfort ?? 4).toFixed(1)}</strong>`,
+        `集約力 <strong>★${Number(shoe.score_concentration ?? 4).toFixed(1)}</strong>`,
+        `エッジング <strong>★${Number(shoe.score_perf_hard ?? 4).toFixed(1)}</strong>`,
+        `グリップ <strong>★${Number(shoe.score_perf_soft ?? 4).toFixed(1)}</strong>`,
+        `人気度 <strong>★${Number(shoe.score_popularity ?? 4).toFixed(1)}</strong>`
+      ].join(' / ');
+
+      const featureHtml = [
+        escapeHtml(shoe.official_overview || ''),
+        `ラスト形状：<strong>${escapeHtml(dtLabel)}</strong>・<strong>${escapeHtml(tiLabel)}</strong>（レベル <strong>Lv.${escapeHtml(shoe.category_level ?? '-')}</strong>）`,
+        `評価スコア：${scoresSummary}`
+      ].filter(Boolean).join('<br />');
+
+      const threeSizes = proposeThreeSizes(
+        shoe,
+        conciergeState.sneakerSizeValue,
+        conciergeState.sneakerSizeUnit,
+        false,
+        conciergeState.sneakerFit
       );
 
-      if (matches.length > 0) {
-        const names = matches.slice(0, 4).map(s => `・${s.brand_ja || s.brand} ${s.name}（¥${s.price.toLocaleString()}）`).join('\n');
-        appendBotMessage(`該当しそうなモデルはこちらです：\n${names}\n\nサイズ感やフィット感の細かいご希望があれば続けて入力してください。`);
-      } else {
-        appendBotMessage('ご希望を承りました。現在のスニーカーサイズ（例：26.5cm）や足の特徴、よく登る課題の傾向を教えていただければ、候補を絞り込みやすくなります。');
+      enqueueBotMessage(
+        `${bName} ${shoe.name} の特徴です。カードをタップすると商品ページを開きます。`,
+        {
+          speed: 18,
+          onComplete: (box) => {
+            const listEl = document.createElement('div');
+            listEl.className = 'rec-list';
+
+            const cardEl = buildShoeRecommendationCard(shoe, {
+              rankLabel: `モデル特徴（Lv.${shoe.category_level ?? '-'}）`,
+              badgeText: `推奨 ${threeSizes.just}`,
+              threeSizes,
+              highlightKey: 'just',
+              extraMetaHtml: featureHtml
+            });
+
+            listEl.appendChild(cardEl);
+            box.appendChild(listEl);
+            box.scrollTop = box.scrollHeight;
+          }
+        }
+      );
+    }
+
+    function recommendSingleInterestedShoe(shoe) {
+      const bName = shoe.brand_ja || shoe.brand;
+      const threeSizes = proposeThreeSizes(
+        shoe,
+        conciergeState.sneakerSizeValue,
+        conciergeState.sneakerSizeUnit,
+        false,
+        conciergeState.sneakerFit
+      );
+      const sizeText = `${conciergeState.sneakerSizeValue} ${conciergeState.sneakerSizeUnit}`;
+
+      enqueueBotMessage(
+        `${bName} ${shoe.name} について、普段のスニーカー（${sizeText}）とフィット感をもとにキツめ・ジャスト・ゆったりめの3サイズをご提案します。カードをタップすると商品ページを開きます。`,
+        {
+          speed: 18,
+          onComplete: (box) => {
+            const listEl = document.createElement('div');
+            listEl.className = 'rec-list';
+
+            const cardEl = buildShoeRecommendationCard(shoe, {
+              rankLabel: 'ご指定モデル',
+              badgeText: `推奨 ${threeSizes.just}`,
+              threeSizes,
+              highlightKey: 'just',
+              extraMeta: shoe.official_overview || ''
+            });
+
+            listEl.appendChild(cardEl);
+            box.appendChild(listEl);
+            box.scrollTop = box.scrollHeight;
+          }
+        }
+      );
+    }
+
+    function askExperienceQuestion() {
+      enqueueBotMessage(
+        'これまでのクライミング経験についてお尋ねします。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'first_pair', label: '初めての1足目を選びたい。' },
+              { id: 'step_up', label: 'ステップアップを考えている。' },
+              { id: 'experienced_multiple', label: '既にクライミングシューズを複数履いたことがある。' }
+            ], handleExperienceSelected);
+          }
+        }
+      );
+    }
+
+    function handleExperienceSelected(choice) {
+      conciergeState.experience = choice.id;
+      askSneakerSizeQuestion(() => {
+        askSneakerFitQuestion(() => {
+          askSceneQuestion();
+        });
+      });
+    }
+
+    function askSneakerSizeQuestion(onNext) {
+      enqueueBotMessage(
+        'あなたが普段履いているスニーカーのサイズを教えてください。',
+        {
+          onComplete: (box) => {
+            const card = document.createElement('div');
+            card.className = 'widget-card';
+
+            const numOptions = SIZE_NUMBER_CHOICES.map(v => {
+              const sel = v === conciergeState.sneakerSizeValue ? 'selected' : '';
+              return `<option value="${escapeHtml(v)}" ${sel}>${escapeHtml(v)}</option>`;
+            }).join('');
+
+            const unitOptions = SIZE_UNIT_CHOICES.map(u => {
+              const sel = u === conciergeState.sneakerSizeUnit ? 'selected' : '';
+              return `<option value="${escapeHtml(u)}" ${sel}>${escapeHtml(u)}</option>`;
+            }).join('');
+
+            card.innerHTML = `
+              <div class="size-picker-row">
+                <div>
+                  <label class="field-label" for="sneakerSizeNumSelect">サイズ（0.5刻み）</label>
+                  <select id="sneakerSizeNumSelect" class="field-select">${numOptions}</select>
+                </div>
+                <div>
+                  <label class="field-label" for="sneakerSizeUnitSelect">単位</label>
+                  <select id="sneakerSizeUnitSelect" class="field-select">${unitOptions}</select>
+                </div>
+              </div>
+              <button type="button" id="confirmSneakerSizeBtn" class="primary-action-btn">このサイズで決定する</button>
+            `;
+
+            box.appendChild(card);
+            box.scrollTop = box.scrollHeight;
+
+            document.getElementById('confirmSneakerSizeBtn').addEventListener('click', () => {
+              const numVal = document.getElementById('sneakerSizeNumSelect').value;
+              const unitVal = document.getElementById('sneakerSizeUnitSelect').value;
+              conciergeState.sneakerSizeValue = numVal;
+              conciergeState.sneakerSizeUnit = unitVal;
+
+              card.remove();
+              appendUserMessage(`${numVal} ${unitVal}`);
+              if (typeof onNext === 'function') onNext();
+            });
+          }
+        }
+      );
+    }
+
+    function askSneakerFitQuestion(onNext) {
+      enqueueBotMessage(
+        'あなたが普段はいているスニーカーのフィット感について教えてください。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'slightly_tight', label: 'ややタイト' },
+              { id: 'just', label: 'ジャスト' },
+              { id: 'slightly_loose', label: 'ややゆったり' }
+            ], (choice) => {
+              conciergeState.sneakerFit = choice.id;
+              if (typeof onNext === 'function') onNext();
+            });
+          }
+        }
+      );
+    }
+
+    function askSceneQuestion() {
+      enqueueBotMessage(
+        '使用を想定しているシーンをお選びください（複数選択可）。',
+        {
+          onComplete: (box) => {
+            renderMultiCheckboxes(box, SCENE_OPTIONS, 'このシーンで次へ進む', (keys) => {
+              conciergeState.scenes = keys;
+              askPrioritiesQuestion();
+            }, { minSelect: 0 });
+          }
+        }
+      );
+    }
+
+    function askPrioritiesQuestion() {
+      const options = getPriorityOptionsForExperience(conciergeState.experience);
+
+      enqueueBotMessage(
+        'あなたが優先したい項目についてご回答ください（必ず2つ以上お選びください）。',
+        {
+          onComplete: (box) => {
+            renderMultiCheckboxes(
+              box,
+              options,
+              '選択した項目で次へ進む',
+              (keys) => {
+                conciergeState.priorities = keys;
+                advanceAfterPriorities(keys);
+              },
+              { minSelect: 2 }
+            );
+          }
+        }
+      );
+    }
+
+    function advanceAfterPriorities(selectedKeys) {
+      const steps = [];
+
+      if (selectedKeys.includes('budget')) {
+        steps.push((next) => askBudgetQuestion(next));
       }
+      if (selectedKeys.includes('foot_shape')) {
+        steps.push((next) => askToeShapeQuestion(next));
+      }
+      if (selectedKeys.includes('shoe_shape')) {
+        steps.push((next) => askDownturnQuestion(next));
+      }
+
+      const runStep = (idx) => {
+        if (idx >= steps.length) {
+          recommendShoesFromDatabase();
+          return;
+        }
+        steps[idx](() => runStep(idx + 1));
+      };
+
+      runStep(0);
+    }
+
+    function askBudgetQuestion(onDone) {
+      enqueueBotMessage(
+        'ご希望の予算帯をお選びください。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'under_16000', label: '〜￥16,000' },
+              { id: 'under_26000', label: '〜￥26,000' },
+              { id: 'all', label: '全て' }
+            ], (choice) => {
+              conciergeState.budgetLimit = choice.id;
+              onDone();
+            });
+          }
+        }
+      );
+    }
+
+    function askToeShapeQuestion(onDone) {
+      enqueueBotMessage(
+        'あなたの足型についてご回答ください。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'egyptian', label: 'エジプト型（親指が最も長い）' },
+              { id: 'greek', label: 'ギリシャ型（人差し指が最も長い）' },
+              { id: 'square', label: 'スクエア型（全ての指がほぼ同じ長さ）' },
+              { id: 'unknown', label: '分からない' }
+            ], (choice) => {
+              conciergeState.footProfile.toeShape = choice.id;
+              askFootWidthQuestion(onDone);
+            });
+          }
+        }
+      );
+    }
+
+    function askFootWidthQuestion(onDone) {
+      enqueueBotMessage(
+        'あなたの足幅についてご回答ください。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'wide', label: '広め' },
+              { id: 'normal', label: '普通' },
+              { id: 'narrow', label: '細め' },
+              { id: 'unknown', label: '分からない' }
+            ], (choice) => {
+              conciergeState.footProfile.footWidth = choice.id;
+              askInstepHeightQuestion(onDone);
+            });
+          }
+        }
+      );
+    }
+
+    function askInstepHeightQuestion(onDone) {
+      enqueueBotMessage(
+        'こうの高さについてご回答ください。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'high', label: '高め' },
+              { id: 'normal', label: '普通' },
+              { id: 'low', label: '低め' },
+              { id: 'unknown', label: '分からない' }
+            ], (choice) => {
+              conciergeState.footProfile.instepHeight = choice.id;
+              askHeelSizeQuestion(onDone);
+            });
+          }
+        }
+      );
+    }
+
+    function askHeelSizeQuestion(onDone) {
+      enqueueBotMessage(
+        '最後に踵の大きさについてご回答ください。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'large', label: '大きめ' },
+              { id: 'normal', label: '普通' },
+              { id: 'small', label: '小さめ' },
+              { id: 'unknown', label: '分からない' }
+            ], (choice) => {
+              conciergeState.footProfile.heelSize = choice.id;
+              onDone();
+            });
+          }
+        }
+      );
+    }
+
+    function askDownturnQuestion(onDone) {
+      enqueueBotMessage(
+        'ご希望のダウントゥ（つま先の下がり具合）についてご回答ください。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'flat', label: 'フラット（ダウントゥなし）' },
+              { id: 'mild', label: 'マイルドダウントゥ（緩やか）' },
+              { id: 'strong', label: '強めダウントゥ' },
+              { id: 'any', label: 'こだわらない' }
+            ], (choice) => {
+              conciergeState.shapeProfile.downturn = choice.id;
+              askTurninQuestion(onDone);
+            });
+          }
+        }
+      );
+    }
+
+    function askTurninQuestion(onDone) {
+      enqueueBotMessage(
+        'ご希望のターンイン（親指側への曲がり具合）についてご回答ください。',
+        {
+          onComplete: (box) => {
+            renderSingleChoices(box, [
+              { id: 'straight', label: 'ストレート（ターンイン弱め）' },
+              { id: 'mild', label: 'ややターンイン' },
+              { id: 'strong', label: '強めターンイン' },
+              { id: 'any', label: 'こだわらない' }
+            ], (choice) => {
+              conciergeState.shapeProfile.turnin = choice.id;
+              onDone();
+            });
+          }
+        }
+      );
+    }
+
+    function getAllowedCategoryLevelRange(experienceId) {
+      if (experienceId === 'first_pair') return { min: 1, max: 3, label: 'Lv.1〜3' };
+      if (experienceId === 'step_up') return { min: 3, max: 4, label: 'Lv.3〜4' };
+      return { min: 3, max: 5, label: 'Lv.3〜5' };
+    }
+
+    function convertToCm(value, unit) {
+      const num = Number(value);
+      if (isNaN(num) || num <= 0) return null;
+
+      const u = String(unit || 'cm').toLowerCase();
+      if (u === 'cm') return num;
+      if (u === 'us') return BASE_CM_REF + (num - BASE_US_REF) * SIZE_STEP_CM.US;
+      if (u === 'uk') return BASE_CM_REF + (num - BASE_UK_REF) * SIZE_STEP_CM.UK;
+      if (u === 'eu') return BASE_CM_REF + (num - BASE_EU_REF) * SIZE_STEP_CM.EU;
+      return num;
+    }
+
+    function getSneakerFitDelta(fitId) {
+      if (fitId === 'slightly_tight') return 0.5;
+      if (fitId === 'slightly_loose') return -0.5;
+      return 0;
+    }
+
+    function buildSizeCandidates(minVal, maxVal) {
+      if (minVal === null || maxVal === null || isNaN(minVal) || isNaN(maxVal) || minVal > maxVal) {
+        return [];
+      }
+      const start = Math.round(minVal * 2);
+      const end = Math.round(maxVal * 2);
+      const out = [];
+      for (let s = start; s <= end; s++) out.push(s / 2);
+      return out;
+    }
+
+    function formatShoeSizeLabel(n, unit) {
+      const num = Number(n);
+      const str = Number.isInteger(num) ? num.toFixed(1) : String(num);
+      return unit ? `${unit} ${str}` : str;
+    }
+
+    function proposeThreeSizes(shoe, sneakerValue, sneakerUnit, isFirstPair, sneakerFit = 'just') {
+      const rawNum = Number(sneakerValue);
+      const fitDelta = getSneakerFitDelta(sneakerFit);
+      const adjustedInputVal = isNaN(rawNum) ? null : rawNum + fitDelta;
+
+      const baseCm = convertToCm(adjustedInputVal, sneakerUnit);
+      const firstPairOffset = isFirstPair ? 0.5 : 0;
+      const targetCm = baseCm === null ? null : baseCm + firstPairOffset;
+
+      const shoeUnit = shoe.size_unit || 'EU';
+      const sizes = Array.isArray(shoe.available_sizes) && shoe.available_sizes.length > 0
+        ? shoe.available_sizes
+        : buildSizeCandidates(shoe.size_min, shoe.size_max);
+
+      if (!sizes.length || targetCm === null) {
+        return { recommended: '要確認', tight: '要確認', just: '要確認', loose: '要確認' };
+      }
+
+      let bestIdx = 0;
+      let bestDiff = Infinity;
+      sizes.forEach((sz, idx) => {
+        const szCm = convertToCm(sz, shoeUnit);
+        const diff = Math.abs(szCm - targetCm);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestIdx = idx;
+        }
+      });
+
+      const justIdx = bestIdx;
+      const tightIdx = Math.max(0, justIdx - 1);
+      const looseIdx = Math.min(sizes.length - 1, justIdx + 1);
+
+      const tightStr = formatShoeSizeLabel(sizes[tightIdx], shoeUnit);
+      const justStr = formatShoeSizeLabel(sizes[justIdx], shoeUnit);
+      const looseStr = formatShoeSizeLabel(sizes[looseIdx], shoeUnit);
+
+      return {
+        recommended: isFirstPair ? looseStr : justStr,
+        tight: tightStr,
+        just: justStr,
+        loose: looseStr
+      };
+    }
+
+    function calcFootTraitMatchScore(shoe, fp) {
+      const traits = shoe.foot_traits || {};
+      let match = 0;
+      const checks = [
+        { key: 'toe_shape', val: fp.toeShape },
+        { key: 'foot_width', val: fp.footWidth },
+        { key: 'instep_height', val: fp.instepHeight },
+        { key: 'heel_size', val: fp.heelSize }
+      ];
+
+      checks.forEach(c => {
+        if (!c.val || c.val === 'unknown') {
+          match += 3;
+          return;
+        }
+        const arr = Array.isArray(traits[c.key]) ? traits[c.key] : [];
+        if (arr.includes(c.val)) match += 5;
+        else if (arr.includes('unknown')) match += 3;
+        else match += 1;
+      });
+
+      return match / checks.length;
+    }
+
+    function calcShoeShapeMatchScore(shoe, sp) {
+      const dbDownturn = shoe.shape_downturn || null;
+      const dbTurnin = shoe.shape_turnin || null;
+
+      let dtScore = 3;
+      if (sp.downturn && sp.downturn !== 'any' && dbDownturn) {
+        dtScore = dbDownturn === sp.downturn ? 5 : 2;
+      }
+
+      let tiScore = 3;
+      if (sp.turnin && sp.turnin !== 'any' && dbTurnin) {
+        tiScore = dbTurnin === sp.turnin ? 5 : 2;
+      }
+
+      return (dtScore + tiScore) / 2;
+    }
+
+    function calcSceneBonusScore(shoe, scenes) {
+      if (!Array.isArray(scenes) || scenes.length === 0) return null;
+      const sceneScores = shoe.scene_scores || {};
+      let sum = 0;
+      let count = 0;
+      scenes.forEach(sc => {
+        const v = Number(sceneScores[sc] ?? shoe[`score_scene_${sc}`]);
+        if (!isNaN(v)) {
+          sum += v;
+          count += 1;
+        }
+      });
+      return count > 0 ? sum / count : null;
+    }
+
+    function calcPriorityScore(shoe, key, fp, sp) {
+      const price = Number(shoe.price || 0);
+      if (key === 'comfort') return Number(shoe.score_comfort ?? 4);
+      if (key === 'concentration') return Number(shoe.score_concentration ?? 4);
+      if (key === 'small_hold') return Number(shoe.score_perf_hard ?? 4);
+      if (key === 'grip') return Number(shoe.score_perf_soft ?? 4);
+      if (key === 'all_round') {
+        if (shoe.score_all_round !== undefined && shoe.score_all_round !== null) {
+          return Number(shoe.score_all_round);
+        }
+        return (Number(shoe.score_perf_hard ?? 4) + Number(shoe.score_perf_soft ?? 4)) / 2;
+      }
+      if (key === 'foot_shape') return calcFootTraitMatchScore(shoe, fp);
+      if (key === 'shoe_shape') return calcShoeShapeMatchScore(shoe, sp);
+      if (key === 'popularity') return Number(shoe.score_popularity ?? 4);
+      if (key === 'budget') {
+        if (price <= 16000) return 5;
+        if (price <= 22000) return 4;
+        if (price <= 26000) return 3;
+        return 2;
+      }
+      return 4;
+    }
+
+    function getMatchToneClass(pct) {
+      if (pct >= 75) return 'is-high';
+      if (pct >= 50) return 'is-mid';
+      return 'is-low';
+    }
+
+    function getScoreToneClass(score) {
+      if (score >= 4.0) return 'status-high';
+      if (score >= 2.5) return 'status-mid';
+      return 'status-low';
+    }
+
+    function buildShoeRecommendationCard(shoe, opts) {
+      const {
+        rankLabel,
+        badgeText,
+        matchPercent = null,
+        matchSummaryTitle = '',
+        matchRows = [],
+        threeSizes,
+        highlightKey = 'just',
+        extraMeta = '',
+        extraMetaHtml = ''
+      } = opts;
+
+      const bName = shoe.brand_ja || shoe.brand;
+      const salePrice = Number(shoe.price ?? 0);
+      const retailPrice = Number(shoe.normal_price ?? salePrice);
+      const hasDiscount = retailPrice > salePrice && salePrice > 0;
+
+      const fallbackImg = createShoePlaceholderSvg(bName, shoe.name);
+      const firstImg = shoe.images && shoe.images[0] ? shoe.images[0].urls[0] : '';
+      const imgSrc = firstImg || fallbackImg;
+
+      const formattedBadgeHtml = matchPercent !== null && matchPercent !== undefined
+        ? `${escapeHtml(badgeText.replace(/\d+%$/, ''))}<span class="num-highlight">${escapeHtml(matchPercent)}%</span>`
+        : escapeHtml(badgeText);
+
+      const matchSummaryHtml = (matchPercent !== null && matchPercent !== undefined)
+        ? `
+          <div class="rec-match-summary-box">
+            <div class="rec-match-summary-top">
+              <span class="rec-match-summary-title">${escapeHtml(matchSummaryTitle || '一致率結果')}</span>
+              <span class="rec-match-pct-big ${getMatchToneClass(matchPercent)}">${escapeHtml(matchPercent)}%</span>
+            </div>
+            ${matchRows.length > 0 ? `
+              <div class="rec-match-rows">
+                ${matchRows.map(r => `
+                  <div class="rec-match-row">
+                    <span>${escapeHtml(r.left)}</span>
+                    <span>${r.rightHtml}</span>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </div>
+        `
+        : '';
+
+      const metaBlockHtml = extraMetaHtml
+        ? `<div class="rec-meta">${extraMetaHtml}</div>`
+        : (extraMeta ? `<div class="rec-meta">${escapeHtml(extraMeta)}</div>` : '');
+
+      const card = document.createElement('div');
+      card.className = 'rec-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `${bName} ${shoe.name} の商品詳細を開く`);
+
+      card.innerHTML = `
+        <div class="rec-header-row">
+          <span class="rec-rank-badge">${escapeHtml(rankLabel)}</span>
+          <span class="rec-match-badge">${formattedBadgeHtml}</span>
+        </div>
+
+        <div class="rec-body-grid">
+          <div class="rec-thumb-wrap">
+            <img
+              class="rec-thumb-img"
+              src="${escapeHtml(imgSrc)}"
+              alt="${escapeHtml(bName)} ${escapeHtml(shoe.name)}"
+              onerror="this.onerror=null;this.src='${fallbackImg}';"
+            />
+          </div>
+          <div class="rec-info-col">
+            <div class="rec-brand">${escapeHtml(bName)}</div>
+            <div class="rec-name">${escapeHtml(shoe.name)}</div>
+            <div class="rec-price-box">
+              <span class="rec-retail-price ${hasDiscount ? 'is-discounted' : ''}">定価 <strong>¥${retailPrice.toLocaleString()}</strong></span>
+              <span class="rec-sale-price ${hasDiscount ? 'is-sale' : ''}">売価 <strong>¥${salePrice.toLocaleString()}</strong></span>
+            </div>
+            <div class="rec-recommended-size-banner">
+              <span class="rec-recommended-size-label">推奨サイズ</span>
+              <span class="rec-recommended-size-val">${escapeHtml(threeSizes.recommended)}</span>
+            </div>
+          </div>
+        </div>
+
+        ${matchSummaryHtml}
+        ${metaBlockHtml}
+
+        <div class="three-sizes-grid">
+          <div class="size-pill-box ${highlightKey === 'tight' ? 'is-highlight' : ''}">
+            <div class="size-pill-label">キツめ</div>
+            <div class="size-pill-val">${escapeHtml(threeSizes.tight)}</div>
+          </div>
+          <div class="size-pill-box ${highlightKey === 'just' ? 'is-highlight' : ''}">
+            <div class="size-pill-label">ジャスト</div>
+            <div class="size-pill-val">${escapeHtml(threeSizes.just)}</div>
+          </div>
+          <div class="size-pill-box ${highlightKey === 'loose' ? 'is-highlight' : ''}">
+            <div class="size-pill-label">ゆったりめ</div>
+            <div class="size-pill-val">${escapeHtml(threeSizes.loose)}</div>
+          </div>
+        </div>
+
+        <div class="rec-shop-cta">
+          <span>商品ページを開く</span>
+          <span aria-hidden="true">&rsaquo;</span>
+        </div>
+      `;
+
+      const navigateToShoe = () => {
+        closeChat();
+        switchToDetail(shoe.id);
+      };
+
+      card.addEventListener('click', navigateToShoe);
+      card.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') {
+          ev.preventDefault();
+          navigateToShoe();
+        }
+      });
+
+      return card;
+    }
+
+    function recommendShoesFromDatabase() {
+      const db = getConciergeShoesDb();
+      const range = getAllowedCategoryLevelRange(conciergeState.experience);
+      let candidates = db.filter(shoe => {
+        const lv = Number(shoe.category_level ?? 3);
+        return !isNaN(lv) && lv >= range.min && lv <= range.max;
+      });
+
+      if (conciergeState.priorities.includes('budget')) {
+        let budgetFiltered = candidates;
+        if (conciergeState.budgetLimit === 'under_16000') {
+          budgetFiltered = candidates.filter(s => Number(s.price || 0) <= 16000);
+        } else if (conciergeState.budgetLimit === 'under_26000') {
+          budgetFiltered = candidates.filter(s => Number(s.price || 0) <= 26000);
+        }
+        if (budgetFiltered.length > 0) candidates = budgetFiltered;
+      }
+
+      if (candidates.length === 0) candidates = [...db];
+
+      const keysToEvaluate = conciergeState.priorities.length >= 2
+        ? conciergeState.priorities
+        : ['comfort', 'grip'];
+
+      const ranked = candidates
+        .map(shoe => {
+          const baseSum = keysToEvaluate.reduce((acc, k) => {
+            return acc + calcPriorityScore(shoe, k, conciergeState.footProfile, conciergeState.shapeProfile);
+          }, 0);
+          const maxBaseSum = keysToEvaluate.length * 5;
+
+          const sceneAvg = calcSceneBonusScore(shoe, conciergeState.scenes);
+          const earnedPoints = sceneAvg !== null ? baseSum + sceneAvg : baseSum;
+          const maxPoints = sceneAvg !== null ? maxBaseSum + 5 : maxBaseSum;
+
+          const matchPercent = Math.max(0, Math.min(100, Math.round((earnedPoints / maxPoints) * 100)));
+          return { shoe, earnedPoints, matchPercent };
+        })
+        .sort((a, b) => b.matchPercent - a.matchPercent || b.earnedPoints - a.earnedPoints);
+
+      const topFive = ranked.slice(0, 5);
+      const isFirstPair = conciergeState.experience === 'first_pair';
+      const sizeText = `${conciergeState.sneakerSizeValue} ${conciergeState.sneakerSizeUnit}`;
+
+      enqueueBotMessage(
+        `ご回答いただいた条件（${range.label}・スニーカー${sizeText}）をもとに、希望条件との一致率が高い上位${topFive.length}モデルをご提案します。カードをタップすると商品ページへ移動します。`,
+        {
+          speed: 18,
+          onComplete: (box) => {
+            const listEl = document.createElement('div');
+            listEl.className = 'rec-list';
+
+            topFive.forEach((entry, idx) => {
+              const { shoe, matchPercent } = entry;
+              const threeSizes = proposeThreeSizes(
+                shoe,
+                conciergeState.sneakerSizeValue,
+                conciergeState.sneakerSizeUnit,
+                isFirstPair,
+                conciergeState.sneakerFit
+              );
+
+              const priorityRows = keysToEvaluate.map(k => {
+                const scNum = calcPriorityScore(shoe, k, conciergeState.footProfile, conciergeState.shapeProfile);
+                const itemPct = Math.max(0, Math.min(100, Math.round((scNum / 5) * 100)));
+                const label = ALL_PRIORITY_LABELS[k] || k;
+                const toneClass = getScoreToneClass(scNum);
+                return {
+                  left: label,
+                  rightHtml: `<span class="${toneClass}">★${scNum.toFixed(1)}（<strong>${itemPct}%</strong>）</span>`
+                };
+              });
+
+              const cardEl = buildShoeRecommendationCard(shoe, {
+                rankLabel: `おすすめ第${idx + 1}位（Lv.${shoe.category_level ?? '-'}）`,
+                badgeText: `希望条件一致率 ${matchPercent}%`,
+                matchPercent,
+                matchSummaryTitle: '希望条件一致率の内訳',
+                matchRows: priorityRows,
+                threeSizes,
+                highlightKey: isFirstPair ? 'loose' : 'just',
+                extraMeta: shoe.official_overview || ''
+              });
+
+              listEl.appendChild(cardEl);
+            });
+
+            box.appendChild(listEl);
+            box.scrollTop = box.scrollHeight;
+          }
+        }
+      );
     }
 
     function escapeHtml(str) {
